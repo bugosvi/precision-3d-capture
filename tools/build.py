@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Regenerate the KiCad projects and, with --check, run ERC and export PDF, PNG, BOM and net lists.
+"""Regenerate the KiCad projects; optionally check them and export documentation and production files.
 
-    python3 tools/build.py            # write hardware/
-    python3 tools/build.py --check    # also ERC + exports (needs kicad-cli 9, pdftoppm)
+    python3 tools/build.py                  # write the schematics to hardware/
+    python3 tools/build.py --check          # also ERC, PDF, PNG, BOM and net lists
+    python3 tools/build.py --pcb            # also the boards: layout, zone fill, DRC, renders, layer PDF
+    python3 tools/build.py --pcb --route    # run the autorouter again first (after a change of the HAT placement)
+    python3 tools/build.py --pcb --fab      # also Gerber/drill zip, position file and STEP model
+
+Needs kicad-cli 9 and pdftoppm; --pcb also the pcbnew Python module, --route Java and Freerouting
+(see tools/pcbgen/autoroute.py).
 """
 
 from __future__ import annotations
@@ -14,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,8 +29,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_hat  # noqa: E402
 import gen_ring  # noqa: E402
 import netdump  # noqa: E402
+import pcb_hat  # noqa: E402
 import pcb_ring  # noqa: E402
-from pcbgen import flow  # noqa: E402
+from pcbgen import autoroute, flow  # noqa: E402
 from pcbgen.project import kicad_pro  # noqa: E402
 from schgen.sch import render_symbol_lib  # noqa: E402
 from schgen.sexpr import find_all, parse  # noqa: E402
@@ -51,7 +59,7 @@ BOM_FIELDS = "Reference,Value,Footprint,${QUANTITY},Manufacturer,MPN,Spec,${DNP}
 BOM_LABELS = "Refs,Value,Footprint,Qty,Manufacturer,MPN,Spec,DNP"
 
 
-BOARDS = {pcb_ring.NAME: pcb_ring}
+BOARDS = {pcb_hat.NAME: pcb_hat, pcb_ring.NAME: pcb_ring}
 
 
 def project_file(name: str) -> str:
@@ -161,20 +169,108 @@ def check(name: str) -> bool:
     return ok
 
 
-def layout(name: str) -> bool:
-    """Build the board from the net list written by check(), fill its zones and run DRC."""
+def layout(name: str, route: bool = False) -> bool:
+    """Build the board from the net list written by check(), fill its zones, run DRC and draw it.
+
+    Every step runs in a process of its own: pcbnew keeps the footprints it has loaded, and the UUIDs it
+    hands out depend on that, so the board file would otherwise change with the order of the steps."""
+    steps = (["route"] if route and hasattr(BOARDS[name], "route") else []) + ["layout"]
+    return all(subprocess.run([sys.executable, __file__, "--step", step, "--only", name]).returncode == 0
+               for step in steps)
+
+
+def step(kind: str, name: str) -> bool:
+    board = BOARDS[name]
     path = HW / name / f"{name}.kicad_pcb"
-    BOARDS[name].build().save(path)
-    flow.reload_and_fill(path, project_file(name))
-    return flow.print_drc(name, flow.drc(path, BUILD / f"{name}-drc.json"))
+    if kind == "route":
+        print(f"{name}: autorouting, this takes a few minutes ...", flush=True)
+        result = board.route()
+        print(f"{name}: autorouter added {len(result['tracks'])} track segments and {len(result['vias'])} vias")
+        return True
+    try:
+        pcb = board.build()
+    except autoroute.StaleRoute as e:
+        print(f"{name}: {e}  (python3 tools/build.py --pcb --route)")
+        return False
+    flow.fill_and_save(pcb, path, project_file(name))
+    if not flow.print_drc(name, flow.drc(path, BUILD / f"{name}-drc.json")):
+        return False
+    return views(name, path)
+
+
+def views(name: str, path: Path) -> bool:
+    """Pictures and a layer-by-layer PDF, for looking at the board without KiCad."""
+    out = DOCS / "board"
+    out.mkdir(parents=True, exist_ok=True)
+    jobs = [("kicad-cli", "pcb", "render", "-o", out / f"{name}-{view}.png", "-w", "1600", "-h", "1100",
+             "--background", "opaque", *args, path)
+            for view, args in (("top", ("--side", "top")), ("bottom", ("--side", "bottom")),
+                               ("3d", ("--perspective", "--rotate", "-50,0,25", "--zoom", "0.75")))]
+    pages = BUILD / "layers" / name     # kicad-cli takes the output of a multi-page plot as a folder
+    shutil.rmtree(pages, ignore_errors=True)
+    jobs.append(("kicad-cli", "pcb", "export", "pdf", "-o", f"{pages}/", "--mode-multipage",
+                 "--layers", ",".join(copper_layers(path) + ["F.SilkS", "B.SilkS", "F.Fab"]),
+                 "--common-layers", "Edge.Cuts", "--drill-shape-opt", "2", path))
+    ok = True
+    for job in jobs:
+        r = run(*job)
+        if r.returncode:
+            print(r.stdout, r.stderr)
+            ok = False
+    if ok:
+        shutil.copyfile(pages / f"{name}.pdf", out / f"{name}-layers.pdf")
+    return ok
+
+
+def copper_layers(path: Path) -> list[str]:
+    text = path.read_text()
+    return [layer for layer in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu") if f'"{layer}" ' in text[:4000]]
+
+
+def fab(name: str) -> bool:
+    """Production files: Gerber and drill files as one zip, the placement list and a STEP model."""
+    path = HW / name / f"{name}.kicad_pcb"
+    out = ROOT / "fab" / name
+    work = BUILD / "fab" / name
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
+    layers = copper_layers(path) + ["F.Paste", "B.Paste", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask", "Edge.Cuts"]
+    jobs = [
+        ("kicad-cli", "pcb", "export", "gerbers", "-o", f"{work}/", "--layers", ",".join(layers),
+         "--subtract-soldermask", "--use-drill-file-origin", path),
+        ("kicad-cli", "pcb", "export", "drill", "-o", f"{work}/", "--excellon-separate-th", "--excellon-units", "mm",
+         "--drill-origin", "plot", path),
+        ("kicad-cli", "pcb", "export", "pos", "-o", out / f"{name}-pos.csv", "--format", "csv", "--units", "mm",
+         "--side", "both", "--exclude-dnp", "--use-drill-file-origin", path),
+        ("kicad-cli", "pcb", "export", "step", "-o", out / f"{name}.step", "--force", "--subst-models",
+         "--no-dnp", "--drill-origin", path),
+    ]
+    for job in jobs:
+        r = run(*job)
+        if r.returncode:
+            print(r.stdout, r.stderr)
+            return False
+    files = sorted(f for f in work.iterdir() if f.suffix != ".gbrjob")
+    with zipfile.ZipFile(out / f"{name}-gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            z.write(f, f.name)
+    print(f"{name}: fab/{name}/ written ({len(files)} Gerber and drill files, position file, STEP model)")
+    return True
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="run ERC and export PDF, PNG, BOM and netlist")
-    ap.add_argument("--pcb", action="store_true", help="also build the boards and run DRC (implies --check)")
+    ap.add_argument("--pcb", action="store_true", help="also build the boards, run DRC, draw them (implies --check)")
+    ap.add_argument("--route", action="store_true", help="with --pcb: run the autorouter again before building")
+    ap.add_argument("--fab", action="store_true", help="with --pcb: also write Gerber, drill, position and STEP files")
     ap.add_argument("--only", help="limit --check / --pcb to one project")
+    ap.add_argument("--step", choices=("route", "layout"), help=argparse.SUPPRESS)
     args = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)
+    if args.step:
+        sys.exit(0 if step(args.step, args.only) else 1)
     names = generate()
     print("generated:", ", ".join(names))
     if args.only:
@@ -182,7 +278,9 @@ def main():
     if args.check or args.pcb:
         results = [check(n) for n in names]
         if args.pcb and all(results):
-            results += [layout(n) for n in names if n in BOARDS]
+            results += [layout(n, args.route) for n in names if n in BOARDS]
+            if args.fab and all(results):
+                results += [fab(n) for n in names if n in BOARDS]
         sys.exit(0 if all(results) else 1)
 
 
