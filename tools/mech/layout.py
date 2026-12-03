@@ -91,7 +91,7 @@ PI_HOLES_B = [(3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5)]
 # Cover screws: M3x8 through an ear on the cover into an M3x4x5 heat-set insert in the plate.
 EARS = [(33.5, 12.0), (33.5, 50.0), (-68.0, 67.0)]
 EAR_R = 4.5
-EAR_T = 3.0
+EAR_T = 4.0             # M3x8 minus this leaves 4 mm of thread, the length of the insert
 
 # 30 mm fan under the roof, over the two stepper drivers (board coordinates of its centre)
 FAN_B = (25.0, 24.0)

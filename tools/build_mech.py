@@ -230,7 +230,7 @@ def foil_template_pdf(path):
             ha="center", fontsize=8)
     ax.text(0, -46, "20 x 12 mm piece for the camera polarizer (OpenScan part 4), cut parallel to the same edges",
             ha="center", fontsize=8)
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

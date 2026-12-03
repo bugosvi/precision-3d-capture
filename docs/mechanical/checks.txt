@@ -1,7 +1,7 @@
 Printed parts
 [ok] base-cover-mini: one valid solid, 20.4 cm3
 [ok] base-cover-midi: one valid solid, 25.6 cm3
-[ok] electronics-cover: one valid solid, 36.9 cm3
+[ok] electronics-cover: one valid solid, 37.1 cm3
 [ok] light-polarizer-mask: one valid solid, 4.9 cm3
 
 Electronics enclosure against the Raspberry Pi 4 and the Scanner HAT
