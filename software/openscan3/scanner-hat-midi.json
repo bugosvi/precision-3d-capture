@@ -1,0 +1,63 @@
+{
+    "name": "Scanner HAT rev A, Midi",
+    "model": "custom",
+    "shield": "custom",
+    "cameras": {},
+    "motors": {
+        "rotor": {
+            "direction_pin": 23,
+            "enable_pin": 22,
+            "step_pin": 27,
+            "acceleration": 10000,
+            "max_speed": 5000,
+            "direction": -1,
+            "steps_per_rotation": 61440,
+            "min_angle": 0,
+            "max_angle": 150
+        },
+        "turntable": {
+            "direction_pin": 6,
+            "enable_pin": 22,
+            "step_pin": 16,
+            "acceleration": 10000,
+            "max_speed": 5000,
+            "direction": 1,
+            "steps_per_rotation": 1600
+        }
+    },
+    "lights": {
+        "Ring group A": {
+            "pins": [
+                12
+            ],
+            "pwm_support": true,
+            "pwm_frequency": 10000.0,
+            "pwm_min": 0.0,
+            "pwm_max": 3.3
+        },
+        "Ring group B": {
+            "pins": [
+                13
+            ],
+            "pwm_support": true,
+            "pwm_frequency": 10000.0,
+            "pwm_min": 0.0,
+            "pwm_max": 3.3
+        }
+    },
+    "endstops": {
+        "rotor-endstop": {
+            "name": "rotor-endstop",
+            "settings": {
+                "pin": 17,
+                "angular_position": 153,
+                "motor_name": "rotor",
+                "pull_up": true,
+                "bounce_time": 0.005
+            }
+        }
+    },
+    "motors_timeout": 30.0,
+    "startup_mode": "startup_idle",
+    "calibrate_mode": "calibrate_on_home"
+}
