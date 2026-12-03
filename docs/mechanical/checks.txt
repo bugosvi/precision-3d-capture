@@ -1,0 +1,56 @@
+Printed parts
+[ok] base-cover-mini: one valid solid, 20.4 cm3
+[ok] base-cover-midi: one valid solid, 25.6 cm3
+[ok] electronics-cover: one valid solid, 36.9 cm3
+[ok] light-polarizer-mask: one valid solid, 4.9 cm3
+
+Electronics enclosure against the Raspberry Pi 4 and the Scanner HAT
+[ok] base cover mini and electronics cover do not overlap
+[ok] base cover mini clear of Pi, riser, standoffs, HAT and fan
+[ok] base cover midi and electronics cover do not overlap
+[ok] base cover midi clear of Pi, riser, standoffs, HAT and fan
+[ok] electronics cover clear of Pi, riser, standoffs, HAT and fan
+[ok] fan clear of the HAT parts, gap 3.1 mm
+[ok] pi-ethernet: 0.50 mm to the cover
+[ok] pi-usb-a: 0.50 mm to the cover
+[ok] pi-usb-b: 0.50 mm to the cover
+[ok] pi-usb-c: 2.19 mm to the cover
+[ok] pi-hdmi0: 3.50 mm to the cover
+[ok] pi-hdmi1: 3.50 mm to the cover
+[ok] pi-audio: 0.50 mm to the cover
+[ok] HAT (DC jack and board edge): 0.50 mm to the cover
+[--] stack height used: 22.0 mm between the boards; cover is 50.0 mm proud of the base
+[ok] base cover mini: all three base screws reachable with the electronics mounted
+[ok] base cover midi: all three base screws reachable with the electronics mounted
+[ok] cover screws reachable with a straight driver
+
+Against the OpenScan base (STEP files of V2.4)
+[ok] mini: base cover and electronics cover do not cut into the base
+[ok] mini: plate follows the outline of OpenScan's base cover (area of theirs outside ours 0.23 mm2); play to the rim of the base 0.09 mm, OpenScan's cover 0.10 mm
+[ok] mini: screw 1 at (-81.79, 3.75) is over an insert hole of the base
+[ok] mini: screw 2 at (-41.33, 67.22) is over an insert hole of the base
+[ok] mini: screw 3 at (36.5, 3.75) is over an insert hole of the base
+[ok] midi: base cover and electronics cover do not cut into the base
+[ok] midi: plate follows the outline of OpenScan's base cover (area of theirs outside ours 0.38 mm2); play to the rim of the base 0.10 mm, OpenScan's cover 0.10 mm
+[ok] midi: screw 1 at (-100.92, 3.75) is over an insert hole of the base
+[ok] midi: screw 2 at (-60.46, 71.03) is over an insert hole of the base
+[ok] midi: screw 3 at (53.6, 3.75) is over an insert hole of the base
+
+Light polarizer mask against the ring light and the OpenScan imaging unit
+[ok] 12 LEDs found on the ring-light board
+[ok] group A LEDs (D1-D6) are under the round cells, group B (D7-D12) under the square cells
+[ok] mask clear of the ring-light board, gap 0.59 mm
+[ok] mask clear of OpenScan part 1-IU-Cover
+[ok] mask clear of OpenScan part 2-cam-mount-slide-in
+[ok] mask clear of OpenScan part 3-IU-frame
+[ok] mask clear of OpenScan part 6-Polarizer-Hood
+[ok] camera polarizer (OpenScan part 4) fits when turned 0 degrees
+[ok] camera polarizer (OpenScan part 4) fits when turned 90 degrees
+[--] the camera polarizer goes in at 0/90/180/270 degrees only; at 45 degrees its square body meets the cell walls
+[ok] the four plugs sit in the screw counterbores of the imaging-unit frame
+
+Size on the print bed (x, y, z in mm)
+[--] base-cover-mini: 125.6 x 84.6 x 8.1
+[--] base-cover-midi: 161.8 x 87.4 x 8.1
+[--] electronics-cover: 115.0 x 71.0 x 46.5
+[--] light-polarizer-mask: 56.0 x 60.0 x 5.8
