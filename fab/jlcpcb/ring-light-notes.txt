@@ -1,0 +1,23 @@
+Ring light – JLCPCB notes
+=========================
+
+Default: order bare PCBs only. LEDs are not in JLCPCB stock.
+Buy Nichia NF2W757G-F1 elsewhere, then either:
+  - consign them to JLCPCB and ask for SMT of D1-D12 (use ring-light-cpl-all.csv), or
+  - solder them on a hot plate yourself.
+J1/J2 are on the bottom; hand-solder unless you pay for double-sided assembly.
+
+D1: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D2: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D3: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D4: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D5: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D6: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D7: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D8: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D9: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D10: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D11: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+D12: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95
+J1: Hand solder or second-side SMT: B3B-PH-SM4-TB
+J2: Hand solder or second-side SMT: B3B-PH-SM4-TB

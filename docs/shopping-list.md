@@ -10,19 +10,22 @@
 
 ## 1. הלוחות – מיצרן PCB
 
-מזמינים מיצרן שגם מרכיב רכיבי SMD (JLCPCB, PCBWay וכדומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`, וקובצי הייצור מוכנים ב-`fab/`.
+מזמינים ב-JLCPCB (או יצרן דומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`.
 
-| לוח | קובצי ייצור | מפרט להזמנה | הרכבה |
+**לחבילת ההזמנה המוכנה ל-JLCPCB:** [`fab/jlcpcb/`](../fab/jlcpcb/README.md) — Gerber, BOM ו-CPL עם מספרי LCSC שנבדקו מול המלאי. שם גם ההוראות להעלאה.
+
+| לוח | מה מעלים | מפרט | הרכבה |
 |---|---|---|---|
-| Scanner HAT | `fab/scanner-hat/scanner-hat-gerbers.zip` | 85x56 מ"מ, 4 שכבות, 1.6 מ"מ | SMD בצד העליון בלבד. BOM: `docs/bom/scanner-hat-bom.csv`, מיקומים: `fab/scanner-hat/scanner-hat-pos.csv` |
-| Ring light | `fab/ring-light/ring-light-gerbers.zip` | 54x54 מ"מ, 2 שכבות, 1.6 מ"מ. צבע לבן או שחור מט לבחירתך | 12 לדים מלפנים, 2 מחברים מאחור. BOM: `docs/bom/ring-light-bom.csv`, מיקומים: `fab/ring-light/ring-light-pos.csv` |
+| Scanner HAT | `fab/jlcpcb/scanner-hat-gerbers.zip` + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` | 85x56 מ"מ, 4 שכבות, 1.6 מ"מ, **ENIG** | Economic SMT, צד עליון בלבד. מחברים מלחימים ביד |
+| Ring light | `fab/jlcpcb/ring-light-gerbers.zip` | 54x54 מ"מ, 2 שכבות, 1.6 מ"מ, ENIG או HASL | לוח ריק. הלדים לא במלאי JLCPCB |
 
 יצרנים כאלה מייצרים בדרך כלל חמישה לוחות לפחות, ומרכיבים שניים לפחות. לוח שני הוא גם גיבוי טוב.
 
-**מה עוד לא סגור בהזמנת הלוחות, וזה החלק שדורש הכי הרבה עבודה ממך:**
+**מה עוד לבדוק לפני שמשלמים:**
 
-- ה-BOM וקובץ המיקומים בפורמט של KiCad. צריך להתאים אותם לפורמט של היצרן ולבחור לכל שורה רכיב מהמלאי שלו. לא בדקתי זמינות.
-- הלדים (Nichia NF2W757G-F1) הם הרכיב שהכי סביר שלא יהיה במלאי של המרכיב. אז קונים אותם אצל מפיץ (Digi-Key, Mouser) ושולחים למרכיב, או מלחימים אותם לבד על פלטה חמה.
+- בתצוגת המיקומים של JLCPCB: כיווני U3/U4 (TMC2209), U1, L1, C1, D3.
+- תחליפים שמופיעים ב-`fab/jlcpcb/README.md` (C7 6.3V במקום 10V, סליל L1, שקע J1 2.0 מ"מ).
+- הלדים (Nichia NF2W757G-F1) קונים אצל מפיץ ומלחימים על פלטה חמה, או שולחים ל-JLCPCB כ-customer supplied.
 - רוב קווי האותות ב-HAT נותבו אוטומטית, ואף אדם לא עבר עליהם.
 - לעבור על [לפני שמזמינים](design-notes.md#לפני-שמזמינים) ב-design-notes.
 

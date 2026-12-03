@@ -13,8 +13,8 @@
 | חלק | מה זה | איפה במאגר |
 |---|---|---|
 | Raspberry Pi 4 | המחשב של הסורק | קונים ([רשימת קניות](docs/shopping-list.md)) |
-| **Scanner HAT** | לוח שיושב על ה-Pi: כניסת 12V, ממיר 5V שמזין את ה-Pi, שני דרייברי מנוע שקטים (TMC2209), דרייבר לדים בלי הבהוב, כניסות למתגי קצה | `hardware/scanner-hat/` (KiCad 9), קובצי ייצור ב-`fab/scanner-hat/` |
-| **Ring light** | טבעת של 12 לדים בנאמנות צבע גבוהה סביב העדשה, בשתי קבוצות נפרדות | `hardware/ring-light/` (KiCad 9), קובצי ייצור ב-`fab/ring-light/` |
+| **Scanner HAT** | לוח שיושב על ה-Pi: כניסת 12V, ממיר 5V שמזין את ה-Pi, שני דרייברי מנוע שקטים (TMC2209), דרייבר לדים בלי הבהוב, כניסות למתגי קצה | `hardware/scanner-hat/` (KiCad 9); הזמנת JLCPCB ב-`fab/jlcpcb/` |
+| **Ring light** | טבעת של 12 לדים בנאמנות צבע גבוהה סביב העדשה, בשתי קבוצות נפרדות | `hardware/ring-light/` (KiCad 9); הזמנת JLCPCB ב-`fab/jlcpcb/` |
 | מצלמה | Arducam IMX519, 16MP | קונים |
 | מכניקה מודפסת | **OpenScan Midi V2.4** (חפצים עד כ-15 ס"מ), עם שלושה חלקים שתוכננו כאן: מארז לאלקטרוניקה ומסכת מקטב | `mechanical/` |
 | שני מנועי NEMA17, ספק 12V, ברגים, כבלים | | קונים |
@@ -44,7 +44,7 @@
 
 מה פתוח, לפי סדר החשיבות:
 
-1. **התאמת ה-BOM ליצרן.** צריך לבחור לכל רכיב מק"ט מהמלאי של המרכיב. זמינות לא נבדקה, ובמיוחד לא של הלדים.
+1. **אישור בתצוגת JLCPCB לפני תשלום.** חבילת ההזמנה מוכנה ב-[`fab/jlcpcb/`](fab/jlcpcb/README.md) (Gerber + BOM + CPL עם LCSC). עדיין צריך לאשר כיוונים בתצוגה שלהם, ואת התחליפים שסומנו שם (C7, L1, J1). הלדים של Nichia לא במלאי — קונים בנפרד.
 2. **מעבר של אדם על הניתוב.** רוב קווי האותות ב-HAT נותבו אוטומטית. ה-footprints של שקע ה-12V, הסליל והלד צריכים השוואה לרכיבים שנקנים בפועל. ראה [לפני שמזמינים](docs/design-notes.md#לפני-שמזמינים).
 3. **גובה הערימה.** המרווח בין ה-Pi ל-HAT תלוי במגביה שנקנה. מודדים אותו לפני שמדפיסים את כיסוי האלקטרוניקה.
 4. **כבל המצלמה** עובר בין הלוחות וצריך להסיט אותו מעט ליד אחד העמודים. לא נוסה.
@@ -69,7 +69,8 @@ docs/mechanical/          תמונות של המכניקה ותוצאות בדי
 hardware/scanner-hat/     פרויקט KiCad של ה-HAT
 hardware/ring-light/      פרויקט KiCad של הטבעת
 hardware/lib/             סמלים, footprint ומודלים שאין בספריות של KiCad
-fab/                      קובצי ייצור: Gerber, קדיחה, מיקומים, STEP של הלוח המורכב
+fab/                      קובצי ייצור: Gerber, קדיחה, מיקומים, STEP
+fab/jlcpcb/               חבילת הזמנה ל-JLCPCB: Gerber + BOM/CPL עם LCSC
 
 mechanical/print/         החלקים שתוכננו כאן, STL בכיוון ההדפסה
 mechanical/step/          אותם חלקים כ-STEP, ומודל הרכבה של המארז
@@ -99,6 +100,7 @@ python3 tools/build.py --check          # בנוסף: ERC, בדיקת footprints
 python3 tools/build.py --pcb            # בנוסף: בונה את הלוחות, ממלא שטחי נחושת, DRC, תמונות ו-PDF שכבות
 python3 tools/build.py --pcb --fab      # בנוסף: Gerber, קדיחה, מיקומים ו-STEP אל fab/
 python3 tools/build.py --pcb --route    # מריץ מחדש את ה-autorouter של ה-HAT לפני הבנייה
+python3 tools/jlcpcb_export.py          # BOM/CPL עם LCSC + העתקת Gerber אל fab/jlcpcb/
 ```
 
 מה צריך להיות מותקן:

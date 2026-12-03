@@ -1,0 +1,100 @@
+Scanner HAT – JLCPCB notes
+==========================
+
+Upload scanner-hat-bom.csv and scanner-hat-cpl.csv for Economic SMT (top side only).
+Hand-solder parts are omitted from those files; see scanner-hat-bom-full.csv.
+
+C1: 470u 35V 10x10.2 aluminium electrolytic
+C2: 100n 50V X7R 0603 Basic
+C5: 100n 50V X7R 0603 Basic
+C3: 10u 50V X7R 1210
+C4: 10u 50V X7R 1210
+C6: 10n 50V X7R 0603 Basic
+C7: SUBSTITUTE 6TPE330MIL 330u 6.3V 18mOhm polymer (for 5V rail)
+C8: 10u 25V X5R 0805 Basic (BOM said 16V)
+C14: 100u 35V 6.3x7.7 aluminium electrolytic
+C22: 100u 35V 6.3x7.7 aluminium electrolytic
+C16: 22n 50V X7R 0603 Basic
+C24: 22n 50V X7R 0603 Basic
+C17: 4.7u 25V X5R 0805 Basic
+C25: 4.7u 25V X5R 0805 Basic
+C28: 1u 50V X5R 0603 Basic
+C32: 1n 50V C0G 0603
+D1: BZT52C10
+D2: SMBJ15A
+D3: B540C-13-F
+D4: 0603 green
+F1: 0452005.MRL 5A NANO2
+F2: SMD1812P050TF/30 PTC 0.5A 30V
+J1: Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere
+J2: Hand solder 1x2 pin header
+J3: Hand solder 2x20 female, bottom side
+J4: Hand solder XH-3
+J5: Hand solder XH-3
+J6: Hand solder XH-2; optional
+J7: Hand solder XH-4
+J8: Hand solder XH-4
+J9: Hand solder PH-3
+J10: Hand solder PH-3
+L1: MWSA1004S-150MT 15uH 10x10 Isat 6.5A (substitute for SRP1038C-150M)
+Q1: AO4407A
+Q2: AO4407A
+Q3: DMMT5401-7-F
+Q4: BCP56-16T1G
+Q5: BCP56-16T1G
+Q6: BCP56-16T1G
+Q7: BCP56-16T1G
+R1: 47k Basic
+R5: 47k Basic
+R2: 10k Basic
+R3: 3.16k
+R4: 10k Basic
+R7: 10k Basic
+R9: 10k Basic
+R13: 10k Basic
+R14: 10k Basic
+R17: 10k Basic
+R19: 10k Basic
+R22: 10k Basic
+R35: 10k Basic
+R36: 10k Basic
+R37: 10k Basic
+R38: 10k Basic
+R6: 1k Basic
+R8: 1k Basic
+R10: 1k Basic
+R11: 1k Basic
+R12: 1k Basic
+R15: 1k Basic
+R31: 1k Basic
+R32: 1k Basic
+R33: 1k Basic
+R34: 1k Basic
+R16: 4.7k Basic
+R18: 330R Basic
+R20: 0.12R 1206 0.5W
+R21: 0.12R 1206 0.5W
+R23: 0.12R 1206 0.5W
+R24: 0.12R 1206 0.5W
+R25: 22k Basic
+R27: 22k Basic
+R28: 22k Basic
+R30: 22k Basic
+R26: 47k Basic
+R29: 47k Basic
+R39: 2.2M Preferred Extended (no feeder fee)
+R40: 2.2M Preferred Extended
+R41: 2.2M Preferred Extended
+R42: 2.2M Preferred Extended
+R43: 10R 0805 Basic
+R44: 10R 0805 Basic
+R45: 10R 0805 Basic
+R46: 10R 0805 Basic
+RV1: TC33X-2-103E
+RV2: TC33X-2-103E
+U1: TPS5450DDAR
+U2: TLP291(GB-TP,SE CTR>=100%)
+U3: TMC2209-LA-T
+U4: TMC2209-LA-T
+U5: TLV9002IDR
+U6: TLV9002IDR
