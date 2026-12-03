@@ -12,31 +12,18 @@
 
 מזמינים ב-JLCPCB (או יצרן דומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`.
 
-**המסלול שנבחר: הרכבה מלאה במפעל.** פרטים: [`fab/jlcpcb/`](../fab/jlcpcb/README.md).
+**המסלול שנבחר: הרכבה מלאה במפעל** — המפעל מרכיב את כל הרכיבים בשני הלוחות. פרטים: [`fab/jlcpcb/`](../fab/jlcpcb/README.md).
 
 | לוח | להעלות | הערות |
 |---|---|---|
 | Scanner HAT | `scanner-hat-gerbers.zip` + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` | כל ה־SMD + J1–J10. **דו־צדדי** (J3 למטה). X-ray ל־TMC |
-| Ring light | `ring-light-gerbers.zip` + `ring-light-bom.csv` + `ring-light-cpl.csv` | לדים = Customer Supplied (Nichia); J1/J2 למטה → דו־צדדי |
+| Ring light | `ring-light-gerbers.zip` + `ring-light-bom.csv` + `ring-light-cpl.csv` | D1–D12 + J1/J2 במפעל. **דו־צדדי** |
 
 HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. מינימום לוחות לרוב 5.
 
-**לפני שמשלמים:** לקנות ולשלוח ל־JLCPCB את ה־Nichia; תחליפים C7/L1/J1 ב־README; [לפני שמזמינים](design-notes.md#לפני-שמזמינים). חבילת PCB-only לגיבוי: `fab/jlcpcb/pcb-only/`.
+**Nichia בטבעת:** ב־BOM כתוב Customer Supplied — קונים ומשלחים ל־JLCPCB; **המפעל מרכיב**. מי שיש לו תחליף/מלאי אחר יערוך את ה־BOM לפי מה שיש לו. תחליפים C7/L1/J1 ב־README; [לפני שמזמינים](design-notes.md#לפני-שמזמינים).
 
-### רכיבים שמלחימים ביד
-
-המחברים של ה-HAT הם through-hole. אפשר לבקש מהיצרן להרכיב גם אותם, ואפשר להזמין אותם בנפרד ולהלחים לבד (67 נקודות הלחמה בסך הכול):
-
-| סימון | רכיב | כמות | מילות חיפוש |
-|---|---|---|---|
-| J1 | שקע DC 5.5/2.1 מ"מ ללוח, אופקי | 1 | `DC-005 5.5x2.1 DC jack PCB` |
-| J2 | פינים 1x2, פסיעה 2.54 | 1 | `pin header 2.54 1x2` |
-| J3 | שקע 2x20, פסיעה 2.54, גוף 8.5 מ"מ | 1 | `2x20 female header 2.54 8.5mm raspberry pi` |
-| J4, J5 | JST-XH 3 פינים, אנכי (B3B-XH-A) | 2 | `XH2.54 3P straight pin header` |
-| J6 | JST-XH 2 פינים, אנכי (B2B-XH-A) | 1 | `XH2.54 2P straight pin header` |
-| J7, J8 | JST-XH 4 פינים, אנכי (B4B-XH-A) | 2 | `XH2.54 4P straight pin header` |
-| J9, J10 | JST-PH 3 פינים, אנכי (B3B-PH-K) | 2 | `PH2.0 3P straight pin header` |
-| J1, J2 בטבעת | JST-PH 3 פינים, SMD אנכי (B3B-PH-SM4-TB) | 2 | `PH2.0 3P SMD vertical`. רק אם המרכיב לא מרכיב את הצד האחורי של הטבעת |
+חבילת PCB-only (הלחמה עצמית) לגיבוי: `fab/jlcpcb/pcb-only/` — כולל קיטי חלקים מלאים. **לא** למסלול ההרכבה המלאה.
 
 J6 (טריגר למצלמה חיצונית) לא נדרש לסורק הזה, ואפשר להשאיר אותו ריק.
 

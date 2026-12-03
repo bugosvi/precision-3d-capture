@@ -1,21 +1,16 @@
-Ring light – JLCPCB notes (FULL assembly)
-=========================================
+Ring light – JLCPCB notes (FULL factory assembly)
+=================================================
 
 Upload ring-light-gerbers.zip + ring-light-bom.csv + ring-light-cpl.csv.
-D1–D12 are Customer Supplied Nichia NF2W757G-F1 — buy and ship to JLCPCB.
-J1/J2 are bottom-side PH — needs double-sided assembly.
 
-D1: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D2: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D3: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D4: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D5: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D6: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D7: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D8: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D9: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D10: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D11: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-D12: CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
-J1: SMD PH bottom — double-sided assembly: B3B-PH-SM4-TB
-J2: SMD PH bottom — double-sided assembly: B3B-PH-SM4-TB
+Factory assembles ALL parts (D1–D12 + J1/J2). Double-sided (PH on bottom).
+
+D1–D12: BOM says "Customer Supplied" = YOU buy Nichia NF2W757G-F1 and ship
+to JLCPCB; THEY place and solder. Not hand assembly.
+
+Whoever orders: edit the BOM to match what you have (LCSC stock LED,
+different Customer Supplied P/N, spare Nichia on hand, etc.).
+
+Default reference:
+D1–D12: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB
+J1/J2: B3B-PH-SM4-TB (bottom) — double-sided assembly
