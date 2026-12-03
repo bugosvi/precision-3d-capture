@@ -11,7 +11,7 @@
 		(company "DIY photogrammetry scanner")
 	)
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x06"
+		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -20,15 +20,15 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "J"
-				(at 0 7.62 0)
+				(at 0 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Conn_01x06"
-				(at 0 -10.16 0)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -53,7 +53,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -80,27 +80,16 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x06_1_1"
+			(symbol "Conn_01x03_1_1"
 				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -8.89)
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(rectangle
@@ -136,30 +125,8 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -177,7 +144,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -195,7 +162,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -205,60 +172,6 @@
 						)
 					)
 					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6148,7 +6061,7 @@
 		)
 		(uuid "74dc8369-9576-57f4-bb32-e8f5cae128c1")
 	)
-	(text "RING LIGHT CONNECTOR"
+	(text "RING LIGHT CONNECTORS"
 		(exclude_from_sim no)
 		(at 265.43 97.79 0)
 		(effects
@@ -6161,89 +6074,8 @@
 		(uuid "159a2a35-3d79-5a2d-ab5c-ce0e3de44614")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x06")
-		(at 360.68 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f8d99c3f-4420-5f96-9ac2-9fce44e13573")
-		(property "Reference" "J9"
-			(at 359.41 117.856 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "RING LIGHT"
-			(at 359.41 138.684 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
-			(at 360.68 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 360.68 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 360.68 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7e6086b8-c1e2-5c1f-a9c1-b3992b0f41b4")
-		)
-		(pin "2"
-			(uuid "bc9fdace-f6ec-559c-a7b1-7118cd08434a")
-		)
-		(pin "3"
-			(uuid "51648125-ec8c-535d-9cc4-fabd550dfc7d")
-		)
-		(pin "4"
-			(uuid "842e56b3-7e36-5cee-85e2-e79f4bc6b0a3")
-		)
-		(pin "5"
-			(uuid "d602dd5a-2f63-5401-8ef8-5b3f9c6a2450")
-		)
-		(pin "6"
-			(uuid "5479ddc2-ac18-5675-8d8b-fb6162e85dff")
-		)
-		(instances
-			(project "scanner-hat"
-				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4/b5a0c27d-515d-53ec-b67e-05310f28fea8"
-					(reference "J9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+12V")
-		(at 279.4 119.38 0)
+		(at 279.4 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6251,7 +6083,7 @@
 		(dnp no)
 		(uuid "84edefda-e6f5-59e2-b631-67a01b049e43")
 		(property "Reference" "#PWR084"
-			(at 279.4 119.38 0)
+			(at 279.4 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6260,7 +6092,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 279.4 115.57 0)
+			(at 279.4 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6268,7 +6100,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 279.4 119.38 0)
+			(at 279.4 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6277,7 +6109,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 119.38 0)
+			(at 279.4 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6286,7 +6118,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 279.4 119.38 0)
+			(at 279.4 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6308,7 +6140,7 @@
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 288.29 121.92 90)
+		(at 288.29 116.84 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6316,7 +6148,7 @@
 		(dnp no)
 		(uuid "1177c41a-4506-5f86-84a5-d462d0aa7f1e")
 		(property "Reference" "F2"
-			(at 288.29 119.38 90)
+			(at 288.29 114.3 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6324,7 +6156,7 @@
 			)
 		)
 		(property "Value" "0.5A"
-			(at 288.29 124.46 90)
+			(at 288.29 119.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6332,7 +6164,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 288.29 121.92 90)
+			(at 288.29 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6341,7 +6173,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 288.29 121.92 90)
+			(at 288.29 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6350,7 +6182,7 @@
 			)
 		)
 		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
-			(at 288.29 121.92 90)
+			(at 288.29 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6359,7 +6191,7 @@
 			)
 		)
 		(property "Spec" "PTC resettable fuse, 0.5 A hold, >= 24 V, 1812"
-			(at 288.29 121.92 90)
+			(at 288.29 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6383,14 +6215,14 @@
 		)
 	)
 	(junction
-		(at 299.72 121.92)
+		(at 299.72 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "40ad8d6b-216c-51ce-a893-248e27252c25")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 299.72 125.73 0)
+		(at 299.72 120.65 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6398,7 +6230,7 @@
 		(dnp no)
 		(uuid "45ce8c1d-bd25-5fa1-91bb-a38cd2851878")
 		(property "Reference" "C38"
-			(at 302.26 124.46 0)
+			(at 302.26 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6407,7 +6239,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 302.26 127 0)
+			(at 302.26 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6416,7 +6248,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 299.72 125.73 0)
+			(at 299.72 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6425,7 +6257,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 299.72 125.73 0)
+			(at 299.72 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6434,7 +6266,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 299.72 125.73 0)
+			(at 299.72 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6443,7 +6275,7 @@
 			)
 		)
 		(property "Spec" "50V X7R"
-			(at 299.72 125.73 0)
+			(at 299.72 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6468,7 +6300,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 299.72 129.54 0)
+		(at 299.72 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6476,7 +6308,7 @@
 		(dnp no)
 		(uuid "8431279e-fede-5274-a080-3a42a665b8c9")
 		(property "Reference" "#PWR085"
-			(at 299.72 129.54 0)
+			(at 299.72 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6485,7 +6317,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 299.72 133.35 0)
+			(at 299.72 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6493,7 +6325,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 299.72 129.54 0)
+			(at 299.72 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6502,7 +6334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 299.72 129.54 0)
+			(at 299.72 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6511,7 +6343,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 299.72 129.54 0)
+			(at 299.72 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6532,7 +6364,7 @@
 		)
 	)
 	(label "+12V_LED"
-		(at 309.88 121.92 0)
+		(at 309.88 116.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6541,8 +6373,98 @@
 		)
 		(uuid "b25875e3-33ef-5543-9abe-f431732e4f3d")
 	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 360.68 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8d99c3f-4420-5f96-9ac2-9fce44e13573")
+		(property "Reference" "J9"
+			(at 359.41 112.776 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RING 1"
+			(at 359.41 125.984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+			(at 360.68 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 360.68 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 360.68 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B3B-PH-K-S"
+			(at 360.68 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 360.68 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7e6086b8-c1e2-5c1f-a9c1-b3992b0f41b4")
+		)
+		(pin "2"
+			(uuid "bc9fdace-f6ec-559c-a7b1-7118cd08434a")
+		)
+		(pin "3"
+			(uuid "51648125-ec8c-535d-9cc4-fabd550dfc7d")
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4/b5a0c27d-515d-53ec-b67e-05310f28fea8"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(label "LED_K1"
-		(at 350.52 124.46 180)
+		(at 350.52 119.38 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6551,8 +6473,8 @@
 		)
 		(uuid "735b7ed1-484b-5cc0-91b1-28424fdd80e9")
 	)
-	(label "LED_K2"
-		(at 350.52 127 180)
+	(label "LED_K3"
+		(at 350.52 121.92 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6561,8 +6483,98 @@
 		)
 		(uuid "677d9521-c4c8-51a7-b1ae-fcbe05e4457e")
 	)
-	(label "LED_K3"
-		(at 350.52 129.54 180)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 360.68 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab6742c6-52fa-5f87-9770-a07af8578193")
+		(property "Reference" "J10"
+			(at 359.41 135.636 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RING 2"
+			(at 359.41 148.844 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+			(at 360.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 360.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 360.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B3B-PH-K-S"
+			(at 360.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 360.68 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ff57e7c6-a6b5-5616-834b-19b99cafeb1b")
+		)
+		(pin "2"
+			(uuid "1ca5b6d8-5a87-55e8-ad1c-9239e2f1d5be")
+		)
+		(pin "3"
+			(uuid "6d4fedb1-8456-5a16-8e29-2f4990c39e2a")
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4/b5a0c27d-515d-53ec-b67e-05310f28fea8"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LED_K2"
+		(at 350.52 142.24 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6572,7 +6584,7 @@
 		(uuid "7cc4d25f-5b07-564e-9ed7-52dae6226bf3")
 	)
 	(label "LED_K4"
-		(at 350.52 132.08 180)
+		(at 350.52 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6581,81 +6593,22 @@
 		)
 		(uuid "1da8fe5a-d68e-53b9-bba1-0efcf9adeb50")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 353.06 139.7 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c83eb36a-48da-58d4-8e65-914e8a56f364")
-		(property "Reference" "#PWR086"
-			(at 353.06 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 353.06 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 353.06 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 353.06 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 353.06 139.7 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "198c5d49-31c5-5aee-b71f-9f51856784f5")
-		)
-		(instances
-			(project "scanner-hat"
-				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4/b5a0c27d-515d-53ec-b67e-05310f28fea8"
-					(reference "#PWR086")
-					(unit 1)
-				)
-			)
-		)
+	(junction
+		(at 340.36 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e4be782-b7d8-5a5f-8153-82dfe87896a2")
 	)
-	(text "I(LED) = (LIGHT_REF - 23 mV) / 10 Ohm, 0 ... 78 mA per string of three LEDs.\nThe 2.2M resistors lift each inverting input by 23 mV so that op-amp\noffset cannot leave the LEDs glowing when the reference is 0 V.\nDissipation per BCP56 at 78 mA: about 0.2 W (0.35 W worst case).\nJ9: 1 = +12 V (fused), 2-5 = string cathodes K1-K4, 6 = GND."
+	(text "I(LED) = (LIGHT_REF - 23 mV) / 10 Ohm, 0 ... 78 mA per string of three LEDs.\nThe 2.2M resistors lift each inverting input by 23 mV so that op-amp\noffset cannot leave the LEDs glowing when the reference is 0 V.\nDissipation per BCP56 at 78 mA: about 0.2 W (0.35 W worst case).\nJ9 and J10 (JST PH): 1 = +12 V (fused), 2 and 3 = string cathodes.\nEach cable carries one string of group A and one of group B,\nso swapping the two cables changes nothing."
 		(exclude_from_sim no)
-		(at 264.16 177.8 0)
+		(at 264.16 172.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "199a1ac8-e4c8-5b08-bbc3-2d5f5f9f9b9a")
+		(uuid "03ba3406-4d39-5cc4-b236-eafeab445b02")
 	)
 	(wire
 		(pts
@@ -7495,25 +7448,25 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 119.38)
-			(xy 279.4 121.92)
+			(xy 279.4 114.3)
+			(xy 279.4 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "691860a3-3fa2-5ac1-827c-954ba676f575")
+		(uuid "b48c6b2f-34ed-518a-a2c1-541e8286638e")
 	)
 	(wire
 		(pts
-			(xy 279.4 121.92)
-			(xy 284.48 121.92)
+			(xy 279.4 116.84)
+			(xy 284.48 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "abc6151c-e05a-5a13-9c3a-751e5b733584")
+		(uuid "602ffcef-1ca4-5510-a439-611d625ea530")
 	)
 	(wire
 		(pts
@@ -7561,25 +7514,25 @@
 	)
 	(wire
 		(pts
-			(xy 292.1 121.92)
-			(xy 299.72 121.92)
+			(xy 292.1 116.84)
+			(xy 299.72 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f66c0eb0-46d7-5c32-b4c9-7bfcd76aba7e")
+		(uuid "ebe2f0be-1dcd-574a-9da4-76fa892f8ff0")
 	)
 	(wire
 		(pts
-			(xy 299.72 121.92)
-			(xy 355.6 121.92)
+			(xy 299.72 116.84)
+			(xy 340.36 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6822a2fe-c3d3-5f45-88ee-fd572c5983db")
+		(uuid "19add60b-8c91-5d6d-bd90-6107731e2635")
 	)
 	(wire
 		(pts
@@ -7591,6 +7544,39 @@
 			(type default)
 		)
 		(uuid "e353cd24-0847-5846-879b-060087be64bd")
+	)
+	(wire
+		(pts
+			(xy 340.36 116.84)
+			(xy 340.36 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22863a7f-5dd5-516f-a7ce-01077062d779")
+	)
+	(wire
+		(pts
+			(xy 340.36 116.84)
+			(xy 355.6 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24701328-cc90-55da-bdf1-0ce74c64f1f3")
+	)
+	(wire
+		(pts
+			(xy 340.36 139.7)
+			(xy 355.6 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97b12fb4-badd-5433-b4ef-6894a2eab099")
 	)
 	(wire
 		(pts
@@ -7627,69 +7613,47 @@
 	)
 	(wire
 		(pts
-			(xy 350.52 124.46)
-			(xy 355.6 124.46)
+			(xy 350.52 119.38)
+			(xy 355.6 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c33acb93-a21a-5de6-a968-7daff17909ee")
+		(uuid "7eb2bb3f-b5ac-52de-b184-3c4f734616f4")
 	)
 	(wire
 		(pts
-			(xy 350.52 127)
-			(xy 355.6 127)
+			(xy 350.52 121.92)
+			(xy 355.6 121.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "92372423-1095-5b07-8455-f9356c9d4de7")
+		(uuid "c530d747-2cf3-5d9c-804a-381aea838177")
 	)
 	(wire
 		(pts
-			(xy 350.52 129.54)
-			(xy 355.6 129.54)
+			(xy 350.52 142.24)
+			(xy 355.6 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7a8c8e16-1ebe-5039-8beb-5bda0bc66635")
+		(uuid "b3607ee0-9d0c-572d-9307-335a581ad070")
 	)
 	(wire
 		(pts
-			(xy 350.52 132.08)
-			(xy 355.6 132.08)
+			(xy 350.52 144.78)
+			(xy 355.6 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8c7472ea-c5c9-5a26-b849-c7aad162db50")
-	)
-	(wire
-		(pts
-			(xy 353.06 134.62)
-			(xy 353.06 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1f4dca8-a152-57ad-a327-5bc6aec38a95")
-	)
-	(wire
-		(pts
-			(xy 353.06 134.62)
-			(xy 355.6 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b10c291-82dc-5b8a-bc7d-20be28b1ad40")
+		(uuid "4f3c6ada-2f42-548f-9424-c8e62facd3af")
 	)
 	(embedded_fonts no)
 )

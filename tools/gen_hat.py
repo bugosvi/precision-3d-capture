@@ -11,7 +11,7 @@ LIB = "scanner"
 XH2 = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
 XH4 = "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-PH6 = "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
+PH3 = "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 
 
@@ -563,33 +563,37 @@ def lights_sheet(proj, sid):
         d.wire(vn, (vn[0], py + 4))
         d.gnd((vn[0], py + 4))
 
-    # ---- ring connector ---------------------------------------------------
-    d.box(104, 38, 150, 66, "RING LIGHT CONNECTOR")
-    jx, jy = 142, 50
-    j9 = d.part("Connector_Generic:Conn_01x06", "J9", "RING LIGHT", jx, jy, footprint=PH6,
-                ref_at=(-0.5, -3.6), val_at=(-0.5, 4.6))
-    top = j9.p(1)
-    d.power("+12V", (jx - 32, top[1] - 1))
-    f2 = d.two("Device:Polyfuse", "F2", "0.5A", (jx - 30, top[1]), "r",
+    # ---- ring connectors --------------------------------------------------
+    d.box(104, 38, 150, 66, "RING LIGHT CONNECTORS")
+    jx, jy = 142, 47
+    rail_y = jy - 1
+    d.power("+12V", (jx - 32, rail_y - 1))
+    f2 = d.two("Device:Polyfuse", "F2", "0.5A", (jx - 30, rail_y), "r",
                footprint="Fuse:Fuse_1812_4532Metric",
                fields=spec("PTC resettable fuse, 0.5 A hold, >= 24 V, 1812"))
-    d.wire((jx - 32, top[1] - 1), (jx - 32, top[1]), f2.p(1))
-    d.wire(f2.p(2), (jx - 24, top[1]), top)
-    d.dot((jx - 24, top[1]))
-    c38 = d.C("C38", "100n", (jx - 24, top[1]), "d", fields=spec("50V X7R"))
+    d.wire((jx - 32, rail_y - 1), (jx - 32, rail_y), f2.p(1))
+    d.wire(f2.p(2), (jx - 24, rail_y), (jx - 8, rail_y))
+    d.dot((jx - 24, rail_y))
+    c38 = d.C("C38", "100n", (jx - 24, rail_y), "d", fields=spec("50V X7R"))
     d.gnd(c38.p(2))
-    d.label("+12V_LED", (jx - 20, top[1]))
-    for n in range(1, 5):
-        d.lab(f"LED_K{n}", j9, n + 1, 2)
-    g = j9.p(6)
-    d.wire(g, (g[0] - 1, g[1]), (g[0] - 1, g[1] + 2))
-    d.gnd((g[0] - 1, g[1] + 2))
+    d.label("+12V_LED", (jx - 20, rail_y))
+    for i, (ref, name, ka, kb) in enumerate((("J9", "RING 1", 1, 3), ("J10", "RING 2", 2, 4))):
+        y = jy + 9 * i
+        j = d.part("Connector_Generic:Conn_01x03", ref, name, jx, y, footprint=PH3,
+                   fields=mpn("B3B-PH-K-S", "JST"), ref_at=(-0.5, -2.6), val_at=(-0.5, 2.6))
+        d.wire((jx - 8, j.p(1)[1]), j.p(1))
+        d.lab(f"LED_K{ka}", j, 2, 2)
+        d.lab(f"LED_K{kb}", j, 3, 2)
+    d.wire((jx - 8, rail_y), (jx - 8, jy + 8))
+    d.dot((jx - 8, rail_y))
 
     d.text("I(LED) = (LIGHT_REF - 23 mV) / 10 Ohm, 0 ... 78 mA per string of three LEDs.\n"
            "The 2.2M resistors lift each inverting input by 23 mV so that op-amp\n"
            "offset cannot leave the LEDs glowing when the reference is 0 V.\n"
            "Dissipation per BCP56 at 78 mA: about 0.2 W (0.35 W worst case).\n"
-           "J9: 1 = +12 V (fused), 2-5 = string cathodes K1-K4, 6 = GND.", (104, 70))
+           "J9 and J10 (JST PH): 1 = +12 V (fused), 2 and 3 = string cathodes.\n"
+           "Each cable carries one string of group A and one of group B,\n"
+           "so swapping the two cables changes nothing.", (104, 68))
     return s
 
 

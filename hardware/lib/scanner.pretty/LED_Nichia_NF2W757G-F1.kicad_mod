@@ -1,0 +1,65 @@
+(footprint "LED_Nichia_NF2W757G-F1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Nichia 757 series LED (NF2W757G-F1 and relatives), 3.0 x 3.0 x 0.65 mm. Land pattern from Nichia specification STS-DA7-7098 (recommended soldering pad pattern); paste openings follow the recommended stencil aperture. Pad 1 = cathode (large pad), pad 2 = anode.")
+	(tags "LED Nichia 757 3030 Optisolis")
+	(property "Reference" "REF**"
+		(at 0 -2.7 0)
+		(layer "F.SilkS")
+		(effects (font (size 0.8 0.8) (thickness 0.12)))
+	)
+	(property "Value" "LED_Nichia_NF2W757G-F1"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(effects (font (size 0.8 0.8) (thickness 0.12)))
+	)
+	(attr smd)
+	(fp_line (start -2.45 -1.2) (end -2.45 1.2) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
+	(fp_line (start -1.5 -1.9) (end 1.5 -1.9) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+	(fp_line (start -1.5 1.9) (end 1.5 1.9) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+	(fp_rect (start -2.3 -1.9) (end 2.3 1.9) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(fp_poly
+		(pts (xy -1.5 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1 1.5) (xy -1.5 1))
+		(stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects (font (size 0.6 0.6) (thickness 0.09)))
+	)
+	(pad "1" smd custom
+		(at -0.635 0)
+		(size 1.53 2.3)
+		(layers "F.Cu" "F.Mask")
+		(options (clearance outline) (anchor rect))
+		(primitives
+			(gr_poly
+				(pts (xy -1.365 -1.575) (xy -0.765 -1.575) (xy -0.765 1.575) (xy -1.365 1.575))
+				(width 0) (fill yes)
+			)
+		)
+	)
+	(pad "2" smd custom
+		(at 1.11 0)
+		(size 0.58 2.3)
+		(layers "F.Cu" "F.Mask")
+		(options (clearance outline) (anchor rect))
+		(primitives
+			(gr_poly
+				(pts (xy 0.29 -1.575) (xy 0.89 -1.575) (xy 0.89 1.575) (xy 0.29 1.575))
+				(width 0) (fill yes)
+			)
+		)
+	)
+	(pad "" smd rect (at -1.7 0) (size 0.6 3.15) (layers "F.Paste"))
+	(pad "" smd rect (at -0.675 0) (size 1.45 2.3) (layers "F.Paste"))
+	(pad "" smd rect (at 1.2 0) (size 0.4 2) (layers "F.Paste"))
+	(pad "" smd rect (at 1.7 0) (size 0.6 3.15) (layers "F.Paste"))
+	(model "${KIPRJMOD}/../lib/scanner.3dshapes/LED_Nichia_NF2W757G-F1.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_hat  # noqa: E402
 import gen_ring  # noqa: E402
 import netdump  # noqa: E402
+import pcb_ring  # noqa: E402
+from pcbgen import flow  # noqa: E402
+from pcbgen.project import kicad_pro  # noqa: E402
 from schgen.sch import render_symbol_lib  # noqa: E402
 from schgen.sexpr import find_all, parse  # noqa: E402
 
@@ -35,26 +38,25 @@ SYM_LIB_TABLE = """(sym_lib_table
 )
 """
 
+FP_LIB_TABLE = """(fp_lib_table
+  (version 7)
+  (lib (name "scanner")(type "KiCad")(uri "${KIPRJMOD}/../lib/scanner.pretty")(options "")(descr "Footprints that are not in the KiCad standard library"))
+)
+"""
+
 FOOTPRINT_DIR = Path(os.environ.get("KICAD9_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
-# parts whose footprint is deliberately left for the layout phase
-NO_FOOTPRINT_YET = {"NF2W757G-F1"}
+PROJECT_FOOTPRINTS = {"scanner": HW / "lib" / "scanner.pretty"}
 
 BOM_FIELDS = "Reference,Value,Footprint,${QUANTITY},Manufacturer,MPN,Spec,${DNP}"
 BOM_LABELS = "Refs,Value,Footprint,Qty,Manufacturer,MPN,Spec,DNP"
 
 
-def kicad_pro(name: str) -> str:
-    return json.dumps(
-        {
-            "board": {},
-            "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
-            "meta": {"filename": f"{name}.kicad_pro", "version": 3},
-            "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
-            "sheets": [],
-            "text_variables": {},
-        },
-        indent=2,
-    ) + "\n"
+BOARDS = {pcb_ring.NAME: pcb_ring}
+
+
+def project_file(name: str) -> str:
+    board = BOARDS.get(name)
+    return kicad_pro(name, board.PROJECT if board else None)
 
 
 def write(path: Path, text: str):
@@ -70,8 +72,9 @@ def generate():
         out = HW / proj.name
         for fname, text in files.items():
             write(out / fname, text)
-        write(out / f"{proj.name}.kicad_pro", kicad_pro(proj.name))
+        write(out / f"{proj.name}.kicad_pro", project_file(proj.name))
         write(out / "sym-lib-table", SYM_LIB_TABLE)
+        write(out / "fp-lib-table", FP_LIB_TABLE)
         symbols.update(proj.custom_symbols)
         names.append(proj.name)
     write(HW / "lib" / "scanner.kicad_sym", render_symbol_lib(symbols))
@@ -94,17 +97,14 @@ def check_footprints(name: str, netlist: Path) -> bool:
         for node in find_all(net, "node"):
             f = {c[0]: c[1] for c in node[1:] if isinstance(c, list)}
             pins.setdefault(f["ref"], set()).add(f["pin"])
-    ok, pads_of, pending = True, {}, []
+    ok, pads_of = True, {}
     for ref, (value, fp) in sorted(parts.items()):
         if not fp:
-            if value in NO_FOOTPRINT_YET:
-                pending.append(ref)
-            else:
-                print(f"   {ref}: no footprint")
-                ok = False
+            print(f"   {ref}: no footprint")
+            ok = False
             continue
         lib, fname = fp.split(":")
-        path = FOOTPRINT_DIR / f"{lib}.pretty" / f"{fname}.kicad_mod"
+        path = PROJECT_FOOTPRINTS.get(lib, FOOTPRINT_DIR / f"{lib}.pretty") / f"{fname}.kicad_mod"
         if not path.exists():
             print(f"   {ref}: footprint {fp} not found")
             ok = False
@@ -114,8 +114,7 @@ def check_footprints(name: str, netlist: Path) -> bool:
         if pads_of[fp] != pins.get(ref, set()):
             print(f"   {ref}: {fp} pads {sorted(pads_of[fp])} != symbol pins {sorted(pins.get(ref, set()))}")
             ok = False
-    note = f" ({len(pending)} part(s) still without a footprint: {pending[0]} ...)" if pending else ""
-    print(f"{name}: footprints {'ok' if ok else 'FAILED'}{note}")
+    print(f"{name}: footprints {'ok' if ok else 'FAILED'}")
     return ok
 
 
@@ -162,14 +161,28 @@ def check(name: str) -> bool:
     return ok
 
 
+def layout(name: str) -> bool:
+    """Build the board from the net list written by check(), fill its zones and run DRC."""
+    path = HW / name / f"{name}.kicad_pcb"
+    BOARDS[name].build().save(path)
+    flow.reload_and_fill(path, project_file(name))
+    return flow.print_drc(name, flow.drc(path, BUILD / f"{name}-drc.json"))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="run ERC and export PDF, PNG, BOM and netlist")
+    ap.add_argument("--pcb", action="store_true", help="also build the boards and run DRC (implies --check)")
+    ap.add_argument("--only", help="limit --check / --pcb to one project")
     args = ap.parse_args()
     names = generate()
     print("generated:", ", ".join(names))
-    if args.check:
+    if args.only:
+        names = [n for n in names if n == args.only]
+    if args.check or args.pcb:
         results = [check(n) for n in names]
+        if args.pcb and all(results):
+            results += [layout(n) for n in names if n in BOARDS]
         sys.exit(0 if all(results) else 1)
 
 

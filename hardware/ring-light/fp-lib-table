@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "scanner")(type "KiCad")(uri "${KIPRJMOD}/../lib/scanner.pretty")(options "")(descr "Footprints that are not in the KiCad standard library"))
+)
