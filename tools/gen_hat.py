@@ -219,7 +219,7 @@ def rpi_sheet(proj, sid):
     x, y = 46, 44
     j3 = d.part("Connector:Raspberry_Pi_4", "J3", "Raspberry Pi 4 (2x20 socket)", x, y,
                 footprint="Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
-                fields=spec("2x20 stacking socket, 8.5 mm body, fits a 40-pin Pi header"),
+                fields=spec("2x20 socket, 8.5 mm body; sits on a 2x20 GPIO riser so the board clears the USB sockets"),
                 ref_at=(-12.5, -12), val_at=(2, 12))
     left = {
         32: ("LIGHT_PWM_A", True), 33: ("LIGHT_PWM_B", True),

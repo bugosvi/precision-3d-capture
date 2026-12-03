@@ -18,7 +18,7 @@
 "F2","0.5A","Fuse:Fuse_1812_4532Metric","1","","","PTC resettable fuse, 0.5 A hold, >= 24 V, 1812",""
 "J1","12V DC IN","Connector_BarrelJack:BarrelJack_Horizontal","1","","","DC-005 style, 5.5/2.1 mm, 5 A",""
 "J2","FAN 5V","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","1","","","",""
-"J3","Raspberry Pi 4 (2x20 socket)","Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical","1","","","2x20 stacking socket, 8.5 mm body, fits a 40-pin Pi header",""
+"J3","Raspberry Pi 4 (2x20 socket)","Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical","1","","","2x20 socket, 8.5 mm body; sits on a 2x20 GPIO riser so the board clears the USB sockets",""
 "J4","ENDSTOP ROTOR","Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical","1","","","",""
 "J5","ENDSTOP TABLE","Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical","1","","","",""
 "J6","CAM TRIGGER","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","1","","","",""

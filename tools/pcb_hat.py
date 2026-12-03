@@ -423,7 +423,7 @@ def pours(pcb: Pcb):
 
 
 LEGEND = (
-    "SCANNER HAT v1.0  -  Raspberry Pi 4 + OpenScan3",
+    "SCANNER HAT rev A  -  Raspberry Pi 4 + OpenScan3",
     "J1  12 V DC in, centre positive, fuse 5 A",
     "J2  fan 5 V:  1 = +5V  2 = GND",
     "J4  end stop ROTOR,  J5  end stop TABLE:  1 = 3V3  2 = signal  3 = GND",
@@ -443,7 +443,7 @@ def silkscreen(pcb: Pcb):
     for ref in pcb.fp:
         pcb.reference(ref, "F.Fab", size=0.5)
 
-    pcb.text("SCANNER HAT v1.0", (56.3, 33.0), size=1.2, rot=90, bold=True)
+    pcb.text("SCANNER HAT rev A", (56.3, 33.0), size=1.2, rot=90, bold=True)
     # each motor connector is named to the left of the capacitor above it
     for ref, x in (("J7", 8.4), ("J8", 21.0)):
         name = pcb.fp[ref].GetValue().split()[-1]

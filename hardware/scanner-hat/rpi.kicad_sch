@@ -2257,7 +2257,7 @@
 				(hide yes)
 			)
 		)
-		(property "Spec" "2x20 stacking socket, 8.5 mm body, fits a 40-pin Pi header"
+		(property "Spec" "2x20 socket, 8.5 mm body; sits on a 2x20 GPIO riser so the board clears the USB sockets"
 			(at 116.84 111.76 0)
 			(effects
 				(font

@@ -26322,7 +26322,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Spec" "2x20 stacking socket, 8.5 mm body, fits a 40-pin Pi header"
+		(property "Spec" "2x20 socket, 8.5 mm body; sits on a 2x20 GPIO riser so the board clears the USB sockets"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -27310,7 +27310,7 @@
 			)
 		)
 	)
-	(gr_text "SCANNER HAT v1.0"
+	(gr_text "SCANNER HAT rev A"
 		(at 156.3 133 90)
 		(layer "F.SilkS")
 		(uuid "20f20ecd-7d73-4981-acda-37f2e367125c")
@@ -27417,7 +27417,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "SCANNER HAT v1.0  -  Raspberry Pi 4 + OpenScan3"
+	(gr_text "SCANNER HAT rev A  -  Raspberry Pi 4 + OpenScan3"
 		(at 133 110.2 0)
 		(layer "B.SilkS")
 		(uuid "79028c63-710e-4247-915f-21ad5f564999")
