@@ -1,0 +1,10 @@
+Parts kit – ring-light
+======================
+
+Order bare PCBs only at JLCPCB (no SMT). Buy the parts below separately,
+then assemble yourself (hot plate / hot air / stencil) or send parts to an assembler.
+
+Nichia LEDs have no LCSC number — buy from Digi-Key/Mouser. J1/J2 are bottom-side PH connectors.
+
+File: parts-kit-ring-light.csv
+Placement for hand assembly: ring-light-cpl-all.csv

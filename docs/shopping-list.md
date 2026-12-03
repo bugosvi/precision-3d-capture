@@ -12,12 +12,14 @@
 
 מזמינים ב-JLCPCB (או יצרן דומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`.
 
-**לחבילת ההזמנה המוכנה ל-JLCPCB:** [`fab/jlcpcb/`](../fab/jlcpcb/README.md) — Gerber, BOM ו-CPL עם מספרי LCSC שנבדקו מול המלאי. שם גם ההוראות להעלאה.
+**לחבילת ההזמנה:** [`fab/jlcpcb/`](../fab/jlcpcb/README.md) — שני מסלולים.
 
-| לוח | מה מעלים | מפרט | הרכבה |
-|---|---|---|---|
-| Scanner HAT | `fab/jlcpcb/scanner-hat-gerbers.zip` + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` | 85x56 מ"מ, 4 שכבות, 1.6 מ"מ, **ENIG** | Economic SMT, צד עליון בלבד. מחברים מלחימים ביד |
-| Ring light | `fab/jlcpcb/ring-light-gerbers.zip` | 54x54 מ"מ, 2 שכבות, 1.6 מ"מ, ENIG או HASL | לוח ריק. הלדים לא במלאי JLCPCB |
+| מסלול | מה מעלים ל-JLCPCB | רכיבים |
+|---|---|---|
+| **א׳ — עם הרכבה** | HAT: Gerber + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv`. טבעת: Gerber בלבד | JLCPCB מרכיבים SMD על ה-HAT. מחברים ביד. לדים בנפרד |
+| **ב׳ — לוח ריק** | רק `*-gerbers.zip` לשני הלוחות, בלי SMT | קונים לפי `parts-kit-scanner-hat.csv` ו-`parts-kit-ring-light.csv` (LCSC + Nichia), ומלחימים בעצמך |
+
+HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. שני ה-TMC2209 הם QFN — בלי אוויר חם/פלטה מסלול ב׳ על ה-HAT קשה.
 
 יצרנים כאלה מייצרים בדרך כלל חמישה לוחות לפחות, ומרכיבים שניים לפחות. לוח שני הוא גם גיבוי טוב.
 
