@@ -2731,7 +2731,7 @@
 		)
 		(uuid "c6df6103-eba9-5a28-89c8-446a7c2850b3")
 	)
-	(text "LIGHT_REF = duty x 3.3 V x 22k / (22k + 47k + 22k) = duty x 0.80 V\nTwo RC poles near 8 Hz: the reference is DC for any PWM\nfrequency from 1 kHz up, so the LED current has no PWM ripple.\nSettling time after a brightness change: about 0.15 s."
+	(text "LIGHT_REF = duty x 3.3 V x 22k / (22k + 47k + 22k) = duty x 0.80 V\nRC poles at 7 Hz and 14 Hz: from 1 kHz PWM upwards the ripple\non the reference, and so on the LED current, is below 0.05 %.\nSettling time after a brightness change: about 0.15 s."
 		(exclude_from_sim no)
 		(at 26.67 132.08 0)
 		(effects

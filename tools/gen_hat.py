@@ -504,8 +504,8 @@ def lights_sheet(proj, sid):
     pwm_filter(18, 24, "A", "R25", "R26", "R27", "C28", "C29")
     pwm_filter(18, 42, "B", "R28", "R29", "R30", "C30", "C31")
     d.text("LIGHT_REF = duty x 3.3 V x 22k / (22k + 47k + 22k) = duty x 0.80 V\n"
-           "Two RC poles near 8 Hz: the reference is DC for any PWM\n"
-           "frequency from 1 kHz up, so the LED current has no PWM ripple.\n"
+           "RC poles at 7 Hz and 14 Hz: from 1 kHz PWM upwards the ripple\n"
+           "on the reference, and so on the LED current, is below 0.05 %.\n"
            "Settling time after a brightness change: about 0.15 s.", (10.5, 52))
 
     # ---- current sinks --------------------------------------------------
