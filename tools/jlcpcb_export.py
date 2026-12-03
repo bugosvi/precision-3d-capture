@@ -63,16 +63,17 @@ HAT_MAP: dict[str, tuple[str, bool, str]] = {
     "D4": ("C12624", True, "0603 green"),
     "F1": ("C66503", True, "0452005.MRL 5A NANO2"),
     "F2": ("C12559", True, "SMD1812P050TF/30 PTC 0.5A 30V"),
-    "J1": ("C381116", False, "Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere"),
-    "J2": ("C32713268", False, "Hand solder 1x2 pin header"),
-    "J3": ("C5124634", False, "Hand solder 2x20 female, bottom side"),
-    "J4": ("C2908601", False, "Hand solder XH-3"),
-    "J5": ("C2908601", False, "Hand solder XH-3"),
-    "J6": ("C2908600", False, "Hand solder XH-2; optional"),
-    "J7": ("C144395", False, "Hand solder XH-4"),
-    "J8": ("C144395", False, "Hand solder XH-4"),
-    "J9": ("C131339", False, "Hand solder PH-3"),
-    "J10": ("C131339", False, "Hand solder PH-3"),
+    # Full factory assembly (incl. TH). J3 is bottom → needs double-sided PCBA.
+    "J1": ("C381116", True, "TH top. LCSC DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1 — verify"),
+    "J2": ("C32713268", True, "TH top 1x2 pin header"),
+    "J3": ("C5124634", True, "TH bottom 2x20 female — requires double-sided assembly"),
+    "J4": ("C2908601", True, "TH top XH-3"),
+    "J5": ("C2908601", True, "TH top XH-3"),
+    "J6": ("C2908600", True, "TH top XH-2 camera trigger; optional but included in full assembly"),
+    "J7": ("C144395", True, "TH top XH-4"),
+    "J8": ("C144395", True, "TH top XH-4"),
+    "J9": ("C131339", True, "TH top PH-3"),
+    "J10": ("C131339", True, "TH top PH-3"),
     "L1": ("C151872", True, "MWSA1004S-150MT 15uH 10x10 Isat 6.5A (substitute for SRP1038C-150M)"),
     "Q1": ("C2841482", True, "AO4407A"),
     "Q2": ("C2841482", True, "AO4407A"),
@@ -138,10 +139,17 @@ HAT_MAP: dict[str, tuple[str, bool, str]] = {
 }
 
 RING_MAP: dict[str, tuple[str, bool, str]] = {
-    # Not in JLCPCB stock. Leave LCSC empty; buy elsewhere and consign or solder yourself.
-    **{f"D{i}": ("", False, "CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95") for i in range(1, 13)},
-    "J1": ("C160353", False, "Hand solder or second-side SMT: B3B-PH-SM4-TB"),
-    "J2": ("C160353", False, "Hand solder or second-side SMT: B3B-PH-SM4-TB"),
+    # Nichia not in JLCPCB stock — full assembly = customer-supplied + factory place.
+    **{
+        f"D{i}": (
+            "Customer Supplied",
+            True,
+            "CUSTOMER SUPPLIED: Nichia NF2W757G-F1 Optisolis 5000K CRI>=95 — ship to JLCPCB",
+        )
+        for i in range(1, 13)
+    },
+    "J1": ("C160353", True, "SMD PH bottom — double-sided assembly: B3B-PH-SM4-TB"),
+    "J2": ("C160353", True, "SMD PH bottom — double-sided assembly: B3B-PH-SM4-TB"),
 }
 
 
@@ -244,10 +252,12 @@ def write_hat() -> None:
             )
 
     notes_out.write_text(
-        "Scanner HAT – JLCPCB notes\n"
-        "==========================\n\n"
-        "Upload scanner-hat-bom.csv and scanner-hat-cpl.csv for Economic SMT (top side only).\n"
-        "Hand-solder parts are omitted from those files; see scanner-hat-bom-full.csv.\n\n"
+        "Scanner HAT – JLCPCB notes (FULL assembly)\n"
+        "==========================================\n\n"
+        "Upload scanner-hat-gerbers.zip + scanner-hat-bom.csv + scanner-hat-cpl.csv.\n"
+        "Includes ALL SMD and through-hole connectors J1–J10.\n"
+        "J3 is on the BOTTOM — order double-sided PCBA (Standard if Economic is top-only).\n"
+        "Request X-ray for U3/U4 (TMC2209 QFN).\n\n"
         + "\n".join(notes)
         + "\n",
         encoding="utf-8",
@@ -327,13 +337,11 @@ def write_ring() -> None:
             )
 
     (OUT / "ring-light-notes.txt").write_text(
-        "Ring light – JLCPCB notes\n"
-        "=========================\n\n"
-        "Default: order bare PCBs only. LEDs are not in JLCPCB stock.\n"
-        "Buy Nichia NF2W757G-F1 elsewhere, then either:\n"
-        "  - consign them to JLCPCB and ask for SMT of D1-D12 (use ring-light-cpl-all.csv), or\n"
-        "  - solder them on a hot plate yourself.\n"
-        "J1/J2 are on the bottom; hand-solder unless you pay for double-sided assembly.\n\n"
+        "Ring light – JLCPCB notes (FULL assembly)\n"
+        "=========================================\n\n"
+        "Upload ring-light-gerbers.zip + ring-light-bom.csv + ring-light-cpl.csv.\n"
+        "D1–D12 are Customer Supplied Nichia NF2W757G-F1 — buy and ship to JLCPCB.\n"
+        "J1/J2 are bottom-side PH — needs double-sided assembly.\n\n"
         + "\n".join(notes)
         + "\n",
         encoding="utf-8",

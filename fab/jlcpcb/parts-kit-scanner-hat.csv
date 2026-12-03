@@ -1,8 +1,1 @@
 Comment,Designators,Footprint,LCSC Part #,Qty (1 board),Qty (buy suggested),Where,Note
-12V DC IN,J1,BarrelJack_Horizontal,C381116,1,2,LCSC / JLCPCB parts cart,Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere
-CAM TRIGGER,J6,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C2908600,1,2,LCSC / JLCPCB parts cart,Hand solder XH-2; optional
-ENDSTOP ROTOR,J4 J5,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,2,4,LCSC / JLCPCB parts cart,Hand solder XH-3
-FAN 5V,J2,PinHeader_1x02_P2.54mm_Vertical,C32713268,1,2,LCSC / JLCPCB parts cart,Hand solder 1x2 pin header
-MOTOR ROTOR,J7 J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,2,4,LCSC / JLCPCB parts cart,Hand solder XH-4
-RING 1,J9 J10,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,2,4,LCSC / JLCPCB parts cart,Hand solder PH-3
-Raspberry Pi 4 (2x20 socket),J3,PinSocket_2x20_P2.54mm_Vertical,C5124634,1,2,LCSC / JLCPCB parts cart,"Hand solder 2x20 female, bottom side"

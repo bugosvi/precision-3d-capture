@@ -9,7 +9,7 @@ Comment,Designators,Footprint,LCSC Part #,Qty (1 board),Qty (buy suggested),Wher
 10n,C6,C_0603_1608Metric,C57112,1,2,LCSC / JLCPCB parts cart,10n 50V X7R 0603 Basic
 10u 16V,C8,C_0805_2012Metric,C15850,1,2,LCSC / JLCPCB parts cart,10u 25V X5R 0805 Basic (BOM said 16V)
 10u 50V,C3 C4,C_1210_3225Metric,C138687,2,4,LCSC / JLCPCB parts cart,10u 50V X7R 1210
-12V DC IN,J1,BarrelJack_Horizontal,C381116,1,2,LCSC / JLCPCB parts cart,Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere
+12V DC IN,J1,BarrelJack_Horizontal,C381116,1,2,LCSC / JLCPCB parts cart,TH top. LCSC DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1 — verify
 15uH,L1,L_Bourns_SRP1038C_10.0x10.0mm,C151872,1,2,LCSC / JLCPCB parts cart,MWSA1004S-150MT 15uH 10x10 Isat 6.5A (substitute for SRP1038C-150M)
 1k,R6 R8 R10 R11 R12 R15 R31 R32 R33 R34,R_0603_1608Metric,C21190,10,15,LCSC / JLCPCB parts cart,1k Basic
 1n,C32 C33 C34 C35,C_0603_1608Metric,C1636,4,6,LCSC / JLCPCB parts cart,1n 50V C0G 0603
@@ -29,13 +29,13 @@ AO4407A,Q1 Q2,SOIC-8_3.9x4.9mm_P1.27mm,C2841482,2,4,LCSC / JLCPCB parts cart,AO4
 B540C,D3,D_SMC,C72264,1,2,LCSC / JLCPCB parts cart,B540C-13-F
 BCP56-16,Q4 Q5 Q6 Q7,SOT-223,C16602,4,6,LCSC / JLCPCB parts cart,BCP56-16T1G
 BZT52C10,D1,D_SOD-123,C2103,1,2,LCSC / JLCPCB parts cart,BZT52C10
-CAM TRIGGER,J6,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C2908600,1,2,LCSC / JLCPCB parts cart,Hand solder XH-2; optional
+CAM TRIGGER,J6,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C2908600,1,2,LCSC / JLCPCB parts cart,TH top XH-2 camera trigger; optional but included in full assembly
 DMMT5401,Q3,SOT-23-6,C154733,1,2,LCSC / JLCPCB parts cart,DMMT5401-7-F
-ENDSTOP ROTOR,J4 J5,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,2,4,LCSC / JLCPCB parts cart,Hand solder XH-3
-FAN 5V,J2,PinHeader_1x02_P2.54mm_Vertical,C32713268,1,2,LCSC / JLCPCB parts cart,Hand solder 1x2 pin header
-MOTOR ROTOR,J7 J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,2,4,LCSC / JLCPCB parts cart,Hand solder XH-4
-RING 1,J9 J10,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,2,4,LCSC / JLCPCB parts cart,Hand solder PH-3
-Raspberry Pi 4 (2x20 socket),J3,PinSocket_2x20_P2.54mm_Vertical,C5124634,1,2,LCSC / JLCPCB parts cart,"Hand solder 2x20 female, bottom side"
+ENDSTOP ROTOR,J4 J5,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,2,4,LCSC / JLCPCB parts cart,TH top XH-3
+FAN 5V,J2,PinHeader_1x02_P2.54mm_Vertical,C32713268,1,2,LCSC / JLCPCB parts cart,TH top 1x2 pin header
+MOTOR ROTOR,J7 J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,2,4,LCSC / JLCPCB parts cart,TH top XH-4
+RING 1,J9 J10,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,2,4,LCSC / JLCPCB parts cart,TH top PH-3
+Raspberry Pi 4 (2x20 socket),J3,PinSocket_2x20_P2.54mm_Vertical,C5124634,1,2,LCSC / JLCPCB parts cart,TH bottom 2x20 female — requires double-sided assembly
 SMBJ15A,D2,D_SMB,C113988,1,2,LCSC / JLCPCB parts cart,SMBJ15A
 TLP291,U2,SOIC-4_4.55x2.6mm_P1.27mm,C55144,1,2,LCSC / JLCPCB parts cart,"TLP291(GB-TP,SE CTR>=100%)"
 TLV9002,U5 U6,SOIC-8_3.9x4.9mm_P1.27mm,C398360,2,4,LCSC / JLCPCB parts cart,TLV9002IDR

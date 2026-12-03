@@ -1,8 +1,10 @@
-Scanner HAT – JLCPCB notes
-==========================
+Scanner HAT – JLCPCB notes (FULL assembly)
+==========================================
 
-Upload scanner-hat-bom.csv and scanner-hat-cpl.csv for Economic SMT (top side only).
-Hand-solder parts are omitted from those files; see scanner-hat-bom-full.csv.
+Upload scanner-hat-gerbers.zip + scanner-hat-bom.csv + scanner-hat-cpl.csv.
+Includes ALL SMD and through-hole connectors J1–J10.
+J3 is on the BOTTOM — order double-sided PCBA (Standard if Economic is top-only).
+Request X-ray for U3/U4 (TMC2209 QFN).
 
 C1: 470u 35V 10x10.2 aluminium electrolytic
 C2: 100n 50V X7R 0603 Basic
@@ -26,16 +28,16 @@ D3: B540C-13-F
 D4: 0603 green
 F1: 0452005.MRL 5A NANO2
 F2: SMD1812P050TF/30 PTC 0.5A 30V
-J1: Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere
-J2: Hand solder 1x2 pin header
-J3: Hand solder 2x20 female, bottom side
-J4: Hand solder XH-3
-J5: Hand solder XH-3
-J6: Hand solder XH-2; optional
-J7: Hand solder XH-4
-J8: Hand solder XH-4
-J9: Hand solder PH-3
-J10: Hand solder PH-3
+J1: TH top. LCSC DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1 — verify
+J2: TH top 1x2 pin header
+J3: TH bottom 2x20 female — requires double-sided assembly
+J4: TH top XH-3
+J5: TH top XH-3
+J6: TH top XH-2 camera trigger; optional but included in full assembly
+J7: TH top XH-4
+J8: TH top XH-4
+J9: TH top PH-3
+J10: TH top PH-3
 L1: MWSA1004S-150MT 15uH 10x10 Isat 6.5A (substitute for SRP1038C-150M)
 Q1: AO4407A
 Q2: AO4407A

@@ -43,16 +43,16 @@ B540C,D3,D_SMC,C72264,yes,B540C-13-F
 green,D4,LED_0603_1608Metric,C12624,yes,0603 green
 5A slow,F1,Fuse_Littelfuse-NANO2-451_453,C66503,yes,0452005.MRL 5A NANO2
 0.5A,F2,Fuse_1812_4532Metric,C12559,yes,SMD1812P050TF/30 PTC 0.5A 30V
-12V DC IN,J1,BarrelJack_Horizontal,C381116,no,Hand solder. LCSC is DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1. Verify or buy exact jack elsewhere
-FAN 5V,J2,PinHeader_1x02_P2.54mm_Vertical,C32713268,no,Hand solder 1x2 pin header
-Raspberry Pi 4 (2x20 socket),J3,PinSocket_2x20_P2.54mm_Vertical,C5124634,no,"Hand solder 2x20 female, bottom side"
-ENDSTOP ROTOR,J4,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,no,Hand solder XH-3
-ENDSTOP TABLE,J5,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,no,Hand solder XH-3
-CAM TRIGGER,J6,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C2908600,no,Hand solder XH-2; optional
-MOTOR ROTOR,J7,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,no,Hand solder XH-4
-MOTOR TABLE,J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,no,Hand solder XH-4
-RING 1,J9,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,no,Hand solder PH-3
-RING 2,J10,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,no,Hand solder PH-3
+12V DC IN,J1,BarrelJack_Horizontal,C381116,yes,TH top. LCSC DC-005-5A-2.0 (2.0 mm pin); design is 5.5/2.1 — verify
+FAN 5V,J2,PinHeader_1x02_P2.54mm_Vertical,C32713268,yes,TH top 1x2 pin header
+Raspberry Pi 4 (2x20 socket),J3,PinSocket_2x20_P2.54mm_Vertical,C5124634,yes,TH bottom 2x20 female — requires double-sided assembly
+ENDSTOP ROTOR,J4,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,yes,TH top XH-3
+ENDSTOP TABLE,J5,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C2908601,yes,TH top XH-3
+CAM TRIGGER,J6,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C2908600,yes,TH top XH-2 camera trigger; optional but included in full assembly
+MOTOR ROTOR,J7,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,yes,TH top XH-4
+MOTOR TABLE,J8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,C144395,yes,TH top XH-4
+RING 1,J9,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,yes,TH top PH-3
+RING 2,J10,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,C131339,yes,TH top PH-3
 15uH,L1,L_Bourns_SRP1038C_10.0x10.0mm,C151872,yes,MWSA1004S-150MT 15uH 10x10 Isat 6.5A (substitute for SRP1038C-150M)
 AO4407A,Q1,SOIC-8_3.9x4.9mm_P1.27mm,C2841482,yes,AO4407A
 AO4407A,Q2,SOIC-8_3.9x4.9mm_P1.27mm,C2841482,yes,AO4407A

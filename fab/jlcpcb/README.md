@@ -1,35 +1,37 @@
-# הזמנה ב-JLCPCB
+# הזמנה ב-JLCPCB — הרכבה מלאה
 
-**המסלול שנבחר עכשיו: לוחות ריקים בלבד — בלי הרכבה.**  
-כל הרכיבים (כולל QFN של ה־TMC2209) מלחימים בעצמכם.
+**המסלול שנבחר: הרכבה מלאה במפעל** לשני הלוחות (כולל מחברים ו־QFN).
 
-חבילה מוכנה: **[`pcb-only/`](pcb-only/README.md)**
+## Scanner HAT (הכול מורכב)
 
-| קובץ להעלאה | תפקיד |
+| קובץ | תפקיד |
 |---|---|
-| `pcb-only/scanner-hat-gerbers.zip` | HAT — 4 שכבות, 85×56, ENIG, כמות 5, **בלי PCBA** |
-| `pcb-only/ring-light-gerbers.zip` | טבעת — 2 שכבות, 54×54, בלי SMT |
+| `scanner-hat-gerbers.zip` | ייצור |
+| `scanner-hat-bom.csv` | BOM — כל ה־SMD + J1–J10 |
+| `scanner-hat-cpl.csv` | מיקומים (כולל J3 בצד תחתון) |
 
-| קובץ לקנייה / הלחמה | תפקיד |
+הגדרות: 4 שכבות, 85×56 מ״מ, 1.6 מ״מ, **ENIG**, **הרכבה דו־צדדית** (J3 למטה), X-ray ל־U3/U4 (TMC2209 `C2150710`).
+
+## Ring light (הרכבה מלאה + לדים מסופקים)
+
+| קובץ | תפקיד |
 |---|---|
-| `pcb-only/parts-kit-scanner-hat-all.csv` | קיט מלא ל־HAT (כולל U3/U4 `C2150710`) |
-| `pcb-only/parts-kit-ring-light-all.csv` | Nichia + מחברי PH |
-| `pcb-only/scanner-hat-cpl-hand.csv` | מיקומים להלחמת ה־HAT |
-| `pcb-only/ring-light-cpl-all.csv` | מיקומים לטבעת |
+| `ring-light-gerbers.zip` | ייצור |
+| `ring-light-bom.csv` | BOM — D1–D12 Customer Supplied + J1/J2 |
+| `ring-light-cpl.csv` | מיקומים (לדים למעלה, מחברים למטה) |
 
----
-
-## מסלול א׳ — עם SMT במפעל (אופציונלי)
-
-אם בעתיד תרצו הרכבה במפעל: `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` + Gerber, ופיצול ב־[`PATH-A-SPLIT.txt`](PATH-A-SPLIT.txt).
+הגדרות: 2 שכבות, 54×54 מ״מ, ENIG, **דו־צדדי**.  
+קנו `NF2W757G-F1` ×12+ (Mouser/Digi-Key) ושלחו ל־JLCPCB כ־customer supplied.
 
 ## תחליפים
 
-| רכיב | בתוכנית | בקבצים |
-|---|---|---|
-| C7 | T520 330u 10V | `C134173` 330u **6.3V** |
-| L1 | SRP1038C-150M | `C151872` MWSA1004S-150MT |
-| J1 | 5.5/2.1 5A | `C381116` DC-005-5A-**2.0** |
+| רכיב | בקבצים |
+|---|---|
+| C7 | `C134173` 330u **6.3V** |
+| L1 | `C151872` |
+| J1 (HAT) | `C381116` DC-005-5A-**2.0** |
+
+חבילת PCB-only (בלי SMT) נשארה ב־[`pcb-only/`](pcb-only/README.md) לגיבוי.
 
 ```bash
 python3 tools/jlcpcb_export.py

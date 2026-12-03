@@ -12,17 +12,16 @@
 
 מזמינים ב-JLCPCB (או יצרן דומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`.
 
-**המסלול שנבחר: לוחות ריקים בלי הרכבה.** חבילה מוכנה: [`fab/jlcpcb/pcb-only/`](../fab/jlcpcb/pcb-only/README.md).
+**המסלול שנבחר: הרכבה מלאה במפעל.** פרטים: [`fab/jlcpcb/`](../fab/jlcpcb/README.md).
 
-| מה | קבצים |
-|---|---|
-| להעלות ל־JLCPCB | `pcb-only/scanner-hat-gerbers.zip`, `pcb-only/ring-light-gerbers.zip` — **בלי PCBA** |
-| לקנות ולהלחים | `pcb-only/parts-kit-scanner-hat-all.csv` (כולל TMC2209 QFN), `pcb-only/parts-kit-ring-light-all.csv` |
-| מיקומים | `pcb-only/scanner-hat-cpl-hand.csv`, `pcb-only/ring-light-cpl-all.csv` |
+| לוח | להעלות | הערות |
+|---|---|---|
+| Scanner HAT | `scanner-hat-gerbers.zip` + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` | כל ה־SMD + J1–J10. **דו־צדדי** (J3 למטה). X-ray ל־TMC |
+| Ring light | `ring-light-gerbers.zip` + `ring-light-bom.csv` + `ring-light-cpl.csv` | לדים = Customer Supplied (Nichia); J1/J2 למטה → דו־צדדי |
 
-HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. מינימום לוחות אצל JLCPCB בדרך כלל 5.
+HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. מינימום לוחות לרוב 5.
 
-**לפני שמשלמים:** תחליפים ב־`fab/jlcpcb/README.md` (C7, L1, J1); Nichia מ־Digi-Key/Mouser; מעבר על [לפני שמזמינים](design-notes.md#לפני-שמזמינים).
+**לפני שמשלמים:** לקנות ולשלוח ל־JLCPCB את ה־Nichia; תחליפים C7/L1/J1 ב־README; [לפני שמזמינים](design-notes.md#לפני-שמזמינים). חבילת PCB-only לגיבוי: `fab/jlcpcb/pcb-only/`.
 
 ### רכיבים שמלחימים ביד
 
