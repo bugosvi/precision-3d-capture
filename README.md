@@ -1,54 +1,95 @@
-# סורק תלת-ממד ביתי – אלקטרוניקה
+# סורק תלת-ממד ביתי בפוטוגרמטריה
 
-תכנון האלקטרוניקה לסורק פוטוגרמטריה אוטומטי בסגנון OpenScan: לוח HAT ל-Raspberry Pi 4 ולוח טבעת תאורה, כפרויקטי KiCad 9. התוכנה שמריצה את הסורק היא [OpenScan3](https://github.com/OpenScan-org/OpenScan3).
+כל מה שצריך כדי לבנות סורק תלת-ממד אוטומטי בסגנון OpenScan: לוחות האלקטרוניקה, החלקים להדפסה, רשימת קניות, מדריך בנייה והתוכנה.
 
-**מצב: rev A – סכמה ו-Layout לשני הלוחות, כולל מודלים תלת-ממדיים וקובצי ייצור.** שני הלוחות עוברים ERC ו-DRC של KiCad בלי שגיאות ובלי אזהרות. אף לוח עוד לא יוצר ולא נבדק, והקבצים לא נפתחו בממשק הגרפי של KiCad אלא רק דרך כלי שורת הפקודה שלו. לפני הזמנה צריך לעבור על [רשימת הבדיקות](docs/design-notes.md#לפני-שמזמינים).
-
-![Scanner HAT](docs/board/scanner-hat-3d.png)
-
-## מה יש כאן
-
-| לוח | מה הוא עושה | הלוח |
-|---|---|---|
-| **Scanner HAT** (`hardware/scanner-hat/`) | כניסת 12V עם הגנות, ממיר 5V/5A שמזין את ה-Pi, שני דרייברי TMC2209 שקטים (UART + StallGuard), ארבעה בולעי זרם אנלוגיים ללדים (בלי PWM על הלדים, אפס הבהוב), כניסות endstop וטריגר מבודד למצלמה | 85x56 מ"מ, 4 שכבות, 124 רכיבים, כולם בצד העליון מלבד שקע 40 הפינים |
-| **Ring light** (`hardware/ring-light/`) | 12 לדים Nichia Optisolis (5000K, CRI מעל 95) בארבע מחרוזות, בשתי קבוצות שנשלטות בנפרד | 54x54 מ"מ, 2 שכבות, במידות של יחידת הצילום של OpenScan Mini / Midi |
+הסורק מסובב את החפץ על שולחן, מזיז מצלמה על קשת סביבו, ומצלם עשרות עד מאות תמונות בתאורה אחידה. מהתמונות בונים מודל תלת-ממדי בתוכנת פוטוגרמטריה.
 
 | | |
 |---|---|
-| ![HAT מלמעלה](docs/board/scanner-hat-top.png) | ![טבעת התאורה](docs/board/ring-light-top.png) |
+| ![Scanner HAT](docs/board/scanner-hat-3d.png) | ![המארז על בסיס הסורק](docs/mechanical/scanner-base-mini.png) |
 
-## איפה מה
+## ממה הסורק בנוי
+
+| חלק | מה זה | איפה במאגר |
+|---|---|---|
+| Raspberry Pi 4 | המחשב של הסורק | קונים ([רשימת קניות](docs/shopping-list.md)) |
+| **Scanner HAT** | לוח שיושב על ה-Pi: כניסת 12V, ממיר 5V שמזין את ה-Pi, שני דרייברי מנוע שקטים (TMC2209), דרייבר לדים בלי הבהוב, כניסות למתגי קצה | `hardware/scanner-hat/` (KiCad 9), קובצי ייצור ב-`fab/scanner-hat/` |
+| **Ring light** | טבעת של 12 לדים בנאמנות צבע גבוהה סביב העדשה, בשתי קבוצות נפרדות | `hardware/ring-light/` (KiCad 9), קובצי ייצור ב-`fab/ring-light/` |
+| מצלמה | Arducam IMX519, 16MP | קונים |
+| מכניקה מודפסת | OpenScan Mini או Midi V2.4, עם שלושה חלקים שתוכננו כאן: מארז לאלקטרוניקה ומסכת מקטב | `mechanical/` |
+| שני מנועי NEMA17, ספק 12V, ברגים, כבלים | | קונים |
+| תוכנה | [OpenScan3](https://github.com/OpenScan-org/OpenScan3), עם הגדרות ל-HAT שלנו | `software/` |
+
+## מאיפה מתחילים
+
+קוראים לפי הסדר הזה:
+
+1. **[רשימת קניות](docs/shopping-list.md)** – הלוחות, הרכיבים הראשיים, מה להזמין מ-AliExpress, ברגים וכלים.
+2. **[מה מדפיסים](mechanical/README.md)** – רשימת קובצי ה-STL, הגדרות הדפסה, Mini מול Midi.
+3. **[מדריך בנייה](docs/build-guide.md)** – הלחמות, בדיקת האלקטרוניקה על השולחן, הרכבה.
+4. **[תוכנה](docs/software.md)** – התקנת OpenScan3, התאמה ל-HAT, כיול, ותוכנות למחשב.
+5. [הערות תכנון](docs/design-notes.md) – למי שרוצה להבין או לשנות את האלקטרוניקה: חישובים, מיפוי פינים, ה-Layout.
+
+## מצב הפרויקט
+
+**זה תכנון שלם על הנייר, ושום דבר ממנו עוד לא נבנה.** אף לוח לא יוצר, אף חלק לא הודפס, והתוכנה לא רצה על החומרה הזו.
+
+מה נבדק, והכול במחשב בלבד:
+
+- שתי הסכמות עוברות ERC ושני הלוחות עוברים DRC של KiCad 9, בלי שגיאות ובלי אזהרות.
+- החלקים המודפסים שתוכננו כאן נבדקו במודל מול ה-Pi 4, שני הלוחות והחלקים של OpenScan: 41 בדיקות התאמה, כולן עוברות ([הפירוט](docs/mechanical/checks.txt)).
+- קובצי ההגדרות של OpenScan3 תואמים את מבנה הנתונים שלה.
+
+מה פתוח, לפי סדר החשיבות:
+
+1. **התאמת ה-BOM ליצרן.** צריך לבחור לכל רכיב מק"ט מהמלאי של המרכיב. זמינות לא נבדקה, ובמיוחד לא של הלדים.
+2. **מעבר של אדם על הניתוב.** רוב קווי האותות ב-HAT נותבו אוטומטית. ה-footprints של שקע ה-12V, הסליל והלד צריכים השוואה לרכיבים שנקנים בפועל. ראה [לפני שמזמינים](docs/design-notes.md#לפני-שמזמינים).
+3. **גובה הערימה.** המרווח בין ה-Pi ל-HAT תלוי במגביה שנקנה. מודדים אותו לפני שמדפיסים את כיסוי האלקטרוניקה.
+4. **כבל המצלמה** עובר בין הלוחות וצריך להסיט אותו מעט ליד אחד העמודים. לא נוסה.
+5. **אורכי הכבלים** (מצלמה, טבעת) הם הערכה, לא מדידה.
+6. **כיווני המנועים** בקובצי ההגדרות הם ניחוש, ומתקנים אותם בהפעלה הראשונה.
+7. **רישיון החלקים של OpenScan.** קובצי ה-STL שב-`mechanical/openscan/` הועתקו מהמאגר של OpenScan, שאין בו קובץ רישיון. כל עוד המאגר הזה פרטי ולשימוש עצמי זה סביר; לפני שמשתפים אותו, לקרוא את [ההערה שם](mechanical/openscan/README.md).
+8. **Homing בלי מתג (StallGuard)** דורש סקריפט שעוד לא נכתב. עד אז עובדים עם מתג קצה רגיל.
+
+## מבנה המאגר
 
 ```
-hardware/scanner-hat/   פרויקט KiCad של ה-HAT: סכמה (5 גיליונות) ולוח
-hardware/ring-light/    פרויקט KiCad של הטבעת: סכמה ולוח
-hardware/lib/           סמלים, footprint ומודלים תלת-ממדיים לרכיבים שאין בספריות של KiCad
-docs/design-notes.md    הסבר על כל בלוק, חישובים, מיפוי פינים, ה-Layout, התאמה מכנית, נושאים פתוחים
-docs/schematic/         הסכמות כ-PDF וכ-PNG
-docs/board/             תמונות של הלוחות ו-PDF של כל שכבה בנפרד
-docs/bom/               רשימות רכיבים (CSV)
-docs/netlist/           רשימת החיבורים בטקסט, רשת בכל שורה
-fab/                    קובצי ייצור: Gerber + קדיחה (zip), קובץ מיקומים, מודל STEP של הלוח המורכב
-config/openscan3/       קונפיגורציית מכשיר ל-OpenScan3
-tools/                  הסקריפטים שמייצרים את הסכמות ואת הלוחות
+docs/shopping-list.md     רשימת קניות
+docs/build-guide.md       מדריך בנייה
+docs/software.md          תוכנה: התקנה, הגדרות, כיול
+docs/design-notes.md      הערות תכנון של האלקטרוניקה
+docs/schematic/           הסכמות כ-PDF וכ-PNG
+docs/board/               תמונות של הלוחות ו-PDF של כל שכבה
+docs/bom/                 רשימות רכיבים של הלוחות (CSV)
+docs/netlist/             רשימת החיבורים בטקסט
+docs/mechanical/          תמונות של המכניקה ותוצאות בדיקות ההתאמה
+
+hardware/scanner-hat/     פרויקט KiCad של ה-HAT
+hardware/ring-light/      פרויקט KiCad של הטבעת
+hardware/lib/             סמלים, footprint ומודלים שאין בספריות של KiCad
+fab/                      קובצי ייצור: Gerber, קדיחה, מיקומים, STEP של הלוח המורכב
+
+mechanical/print/         החלקים שתוכננו כאן, STL בכיוון ההדפסה
+mechanical/step/          אותם חלקים כ-STEP, ומודל הרכבה של המארז
+mechanical/openscan/      חלקי OpenScan שצריך להדפיס
+mechanical/polarizer-foil-template.pdf   שבלונת חיתוך ליריעת המקטב, 1:1
+
+software/setup-pi.sh      סקריפט התקנה שמריצים על ה-Pi
+software/openscan3/       הגדרות המכשיר ל-OpenScan3, ל-Mini ול-Midi
+
+tools/                    הסקריפטים שמייצרים את הלוחות ואת החלקים
 ```
 
-כדאי להתחיל מ-[docs/design-notes.md](docs/design-notes.md), מה-[PDF של הסכמה](docs/schematic/scanner-hat.pdf) ומה-[PDF של שכבות הלוח](docs/board/scanner-hat-layers.pdf).
+## פתיחת הקבצים
 
-## מודלים תלת-ממדיים
+- **לוחות:** KiCad 9. פותחים את `hardware/scanner-hat/scanner-hat.kicad_pro` או את `hardware/ring-light/ring-light.kicad_pro`. לתצוגה תלת-ממדית: Alt+3 בעורך הלוח.
+- **חלקים להדפסה:** קובצי ה-STL נפתחים בכל slicer. קובצי ה-STEP נפתחים ב-Fusion 360, FreeCAD או Onshape.
 
-- `fab/scanner-hat/scanner-hat.step` ו-`fab/ring-light/ring-light.step`: הלוח המורכב עם כל הרכיבים. נפתח ב-Fusion 360, FreeCAD, Onshape וכדומה, ומתאים לתכנון מארז.
-- ב-KiCad: פותחים את קובץ ה-`.kicad_pcb` ולוחצים Alt+3.
+## יצירה מחדש של הקבצים
 
-לתשעה סוגי רכיבים אין מודל בספרייה של KiCad. ארבעה מוצגים עם מודל של מארז זהה בשם אחר, והלד, מחבר הטבעת, הנתיך, הסליל והטרימר מוצגים כגוף פשוט במידות החיצוניות מדף הנתונים. לתכנון מארז זה מספיק; לפרטים קטנים לא.
+הסכמות, הלוחות והחלקים המודפסים נכתבים על ידי סקריפטים ב-Python ולא שורטטו ביד. אין צורך להריץ אותם כדי לבנות את הסורק; הם נדרשים רק כדי לשנות את התכנון.
 
-## פתיחה ב-KiCad
-
-צריך KiCad 9. פותחים את `hardware/scanner-hat/scanner-hat.kicad_pro` או את `hardware/ring-light/ring-light.kicad_pro`. ספריות הפרויקט נטענות אוטומטית.
-
-## יצירה מחדש ובדיקה
-
-הסכמות והלוחות נכתבים על ידי סקריפטים ב-Python, ולא שורטטו ביד:
+### לוחות
 
 ```bash
 python3 tools/build.py                  # כותב מחדש את הסכמות
@@ -62,22 +103,25 @@ python3 tools/build.py --pcb --route    # מריץ מחדש את ה-autorouter �
 
 - `--check`: `kicad-cli` (חלק מ-KiCad 9) ו-`pdftoppm` (חבילת poppler-utils).
 - `--pcb`: בנוסף מודול ה-Python `pcbnew` שמגיע עם KiCad.
-- `--route`: בנוסף Java 25 ו-[Freerouting](https://github.com/freerouting/freerouting) 2.6.0. המיקום של קובץ ה-jar נקבע במשתנה `FREEROUTING_JAR` (פרטים בראש `tools/pcbgen/autoroute.py`). הריצה אורכת כשתי דקות.
+- `--route`: בנוסף Java 25 ו-[Freerouting](https://github.com/freerouting/freerouting) 2.6.0. המיקום של קובץ ה-jar נקבע במשתנה `FREEROUTING_JAR` (פרטים בראש `tools/pcbgen/autoroute.py`).
 
-הפקודה מסתיימת בקוד שגיאה אם ה-ERC או ה-DRC מדווחים על משהו, או אם ל-footprint יש פדים שלא תואמים לפינים של הסמל.
-
-`--route` נדרש רק אחרי שינוי במיקום הרכיבים או במסלולים שצוירו ביד ב-`tools/pcb_hat.py`. התוצאה של ה-autorouter שמורה ב-`hardware/scanner-hat/autoroute.json` יחד עם חתימה של המיקום, והבנייה נעצרת עם הודעה אם השניים לא מתאימים.
+הפקודה מסתיימת בקוד שגיאה אם ה-ERC או ה-DRC מדווחים על משהו. `--route` נדרש רק אחרי שינוי במיקום הרכיבים או במסלולים שצוירו ביד ב-`tools/pcb_hat.py`.
 
 אם ספריות KiCad לא מותקנות ב-`/usr/share/kicad`, מגדירים את `KICAD9_SYMBOL_DIR` ואת `KICAD9_FOOTPRINT_DIR`.
 
 שים לב: הסקריפט דורס עריכות שנעשו ביד ב-KiCad, גם בסכמה וגם בלוח.
 
-## נושאים פתוחים
+### מכניקה
 
-הרשימה המלאה ב-[design-notes.md](docs/design-notes.md#נושאים-פתוחים). העיקריים:
+```bash
+pip install -r tools/requirements-mech.txt
+python3 tools/fetch_openscan.py     # פעם אחת: מוריד את מודלי ה-STEP של OpenScan לבדיקות ההתאמה
+python3 tools/build_mech.py         # בונה, בודק, ומייצא STL / STEP / תמונות
+```
 
-- ה-HAT ארוך מ-HAT רגיל ומגיע מעל שקעי ה-USB וה-Ethernet של ה-Pi, ולכן הוא חייב לשבת על מגביה (riser) של 40 פינים. הגובה המדויק צריך מדידה.
-- רוב קווי האותות ב-HAT נותבו על ידי autorouter. הם עוברים DRC, אבל אף אדם עוד לא עבר עליהם.
-- ה-footprints של שקע ה-DC, הסליל והלד צריכים השוואה לרכיבים שיירכשו בפועל.
-- מספרי LCSC וזמינות רכיבים עוד לא נבדקו.
-- StallGuard דורש סקריפט קטן שמגדיר את הדרייברים דרך UART. עד אז עובדים עם מתג endstop רגיל.
+המידות נמצאות ב-`tools/mech/layout.py`. הסקריפט נכשל אם אחת מבדיקות ההתאמה נכשלת.
+
+## מקורות
+
+- המכניקה ורעיון הסורק: [OpenScan](https://openscan.eu), [OpenScan-Design](https://github.com/OpenScan-org/OpenScan-Design).
+- הקושחה: [OpenScan3](https://github.com/OpenScan-org/OpenScan3), GPL-3.0.
