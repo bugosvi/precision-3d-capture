@@ -1,0 +1,4 @@
+"Refs","Value","Footprint","Qty","Manufacturer","MPN","Spec","DNP"
+"C1","1u 25V","Capacitor_SMD:C_0805_2012Metric","1","","","25V X7R 0805",""
+"D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12","NF2W757G-F1","","12","Nichia","NF2W757G-F1","5000 K colour rank; footprint still to be drawn from the datasheet",""
+"J1","TO HAT","Connector_JST:JST_PH_S6B-PH-SM4-TB_1x06-1MP_P2.00mm_Horizontal","1","JST","S6B-PH-SM4-TB","",""

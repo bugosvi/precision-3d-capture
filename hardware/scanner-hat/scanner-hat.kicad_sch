@@ -1,0 +1,348 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "2a0cd449-2788-5ea3-bcac-3b03d297e1d4")
+	(paper "A3")
+	(title_block
+		(title "Scanner HAT - Overview")
+		(date "2026-12-03")
+		(rev "A")
+		(company "DIY photogrammetry scanner")
+	)
+	(lib_symbols)
+	(text "SCANNER HAT FOR RASPBERRY Pi 4"
+		(exclude_from_sim no)
+		(at 25.4 30.48 0)
+		(effects
+			(font
+				(size 4 4)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "584858eb-8b8a-5872-82f1-dfd11af99783")
+	)
+	(text "Motion and lighting board for an OpenScan-style photogrammetry scanner running OpenScan3.\n12 V in  ->  5 V / 5 A for the Pi,  2 x TMC2209 stepper drivers (UART + StallGuard),\n4 x analogue-dimmed LED current sinks for the ring light,  endstops,  isolated camera trigger."
+		(exclude_from_sim no)
+		(at 25.4 45.72 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "1cc2aac5-0509-543d-9e6d-0f7b69213cd5")
+	)
+	(sheet
+		(at 25.4 86.36)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "07c84c9e-0caa-50db-9459-485c3aed1f8e")
+		(property "Sheetname" "Power"
+			(at 25.4 85.66 0)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 122.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "12 V input, protection,\n5 V buck, ideal diode, fan"
+		(exclude_from_sim no)
+		(at 29.21 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "546545ba-5aae-5192-85a3-2e1985cbc8ec")
+	)
+	(sheet
+		(at 116.84 86.36)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "98b213cc-406f-5657-a73f-30bc654bc26e")
+		(property "Sheetname" "Raspberry Pi and I/O"
+			(at 116.84 85.66 0)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rpi.kicad_sch"
+			(at 116.84 122.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "40-pin header, endstops,\nDIAG, UART, camera trigger"
+		(exclude_from_sim no)
+		(at 120.65 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "e44deb99-3759-5666-a538-ba89f2704769")
+	)
+	(sheet
+		(at 208.28 86.36)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "a877e318-accb-566a-a29d-14d82159b829")
+		(property "Sheetname" "Stepper drivers"
+			(at 208.28 85.66 0)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "motors.kicad_sch"
+			(at 208.28 122.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "2 x TMC2209-LA,\nrotor and turntable"
+		(exclude_from_sim no)
+		(at 212.09 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "9f97e8c1-81b3-548d-927a-7dc90f6561f0")
+	)
+	(sheet
+		(at 299.72 86.36)
+		(size 76.2 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "b5a0c27d-515d-53ec-b67e-05310f28fea8")
+		(property "Sheetname" "Ring light"
+			(at 299.72 85.66 0)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lights.kicad_sch"
+			(at 299.72 122.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "scanner-hat"
+				(path "/2a0cd449-2788-5ea3-bcac-3b03d297e1d4"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "PWM filters, 4 current sinks,\nring light connector"
+		(exclude_from_sim no)
+		(at 303.53 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "cf7be4ca-4cb8-5bec-94b8-ce92fd5dcf2c")
+	)
+	(text "GPIO MAP (BCM numbering)"
+		(exclude_from_sim no)
+		(at 25.4 142.24 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "30087d46-1355-58ff-b100-038c156cfb4b")
+	)
+	(text "MOTION"
+		(exclude_from_sim no)
+		(at 25.4 152.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "efc883b3-9027-5d81-a256-2fc4d59498a2")
+	)
+	(text "GPIO27   STEP rotor\nGPIO23   DIR rotor\nGPIO16   STEP turntable\nGPIO6    DIR turntable\nGPIO22   enable, both drivers (active low)"
+		(exclude_from_sim no)
+		(at 25.4 160.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "d21c850a-305d-5d70-b322-2d5e5c88a050")
+	)
+	(text "HOMING"
+		(exclude_from_sim no)
+		(at 137.16 152.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "527c7cea-2f86-55cf-9bf2-3329228f31b2")
+	)
+	(text "GPIO17   endstop rotor\nGPIO25   endstop turntable\nGPIO20   StallGuard DIAG rotor\nGPIO21   StallGuard DIAG turntable\nGPIO14   TXD, through 1k to the TMC UART line\nGPIO15   RXD, straight from the TMC UART line"
+		(exclude_from_sim no)
+		(at 137.16 160.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "861ac277-9595-51a5-bf89-534840614830")
+	)
+	(text "LIGHT AND CAMERA"
+		(exclude_from_sim no)
+		(at 248.92 152.4 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e098a155-b52b-5957-a21b-ba3f2aa48775")
+	)
+	(text "GPIO12   light group A (hardware PWM0)\nGPIO13   light group B (hardware PWM1)\nGPIO5    camera trigger (opto-isolated)"
+		(exclude_from_sim no)
+		(at 248.92 160.02 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "81b42969-49ba-593e-a12b-6f40d49c21c6")
+	)
+	(text "REVISION A - schematic only.  Not yet built or tested; review before ordering boards."
+		(exclude_from_sim no)
+		(at 25.4 208.28 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "27e3887f-5ae5-5e5f-aacc-f9bfe3d7b678")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
