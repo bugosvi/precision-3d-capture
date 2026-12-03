@@ -294,8 +294,10 @@ class Pcb:
         self.b.Add(v)
         return v
 
-    def zone(self, net, layers, pts, priority=0, clearance=None, min_width=0.25, connect="solid",
+    def zone(self, net, layers, pts, priority=0, clearance=0.5, min_width=0.25, connect="solid",
              thermal_gap=0.4, thermal_width=0.4, name="", holes=(), islands="remove"):
+        """Copper zone. `clearance` is the zone's own clearance to other nets; the larger of it and the
+        net-class clearance applies (0.5 mm is what pcbnew uses when nothing is set)."""
         z = pcbnew.ZONE(self.b)
         if isinstance(layers, str):
             layers = [layers]
@@ -315,8 +317,7 @@ class Pcb:
                 v = self.pt(*p)
                 outline.Append(v.x, v.y, 0, outline.HoleCount(0) - 1)
         z.SetAssignedPriority(priority)
-        if clearance is not None:
-            z.SetLocalClearance(MM(clearance))
+        z.SetLocalClearance(MM(clearance))
         z.SetMinThickness(MM(min_width))
         z.SetPadConnection({"solid": pcbnew.ZONE_CONNECTION_FULL, "thermal": pcbnew.ZONE_CONNECTION_THERMAL,
                             "tht_thermal": pcbnew.ZONE_CONNECTION_THT_THERMAL}[connect])

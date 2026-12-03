@@ -365,14 +365,17 @@ def planes(pcb: Pcb):
 
     Through-hole pins get thermal relief so they can be soldered by hand; vias connect solidly."""
     board = [(-1, -1), (W + 1, -1), (W + 1, H + 1), (-1, H + 1)]
-    pcb.zone("GND", "In1.Cu", board, name="GND plane", connect="tht_thermal")
-    pcb.zone("+12V", "In2.Cu", board, name="+12V plane", connect="tht_thermal")
+    # 0.25 mm around foreign pins and in the thermal reliefs: with more, the copper between the pins of
+    # the 40-pin header breaks up and its ground pins end on islands
+    plane = dict(clearance=0.25, connect="tht_thermal", thermal_gap=0.25, thermal_width=0.5)
+    pcb.zone("GND", "In1.Cu", board, name="GND plane", **plane)
+    pcb.zone("+12V", "In2.Cu", board, name="+12V plane", **plane)
     # buck output: from the inductor up to the ideal diode, and under the two op-amps of the light sinks
     pcb.zone("5V_BUCK", "In2.Cu", [(35.5, 12.3), (69.3, 12.3), (69.3, 44.5), (58.4, 44.5), (58.4, 20.0), (35.5, 20.0)],
-             priority=1, name="5V_BUCK plane", connect="tht_thermal")
+             priority=1, name="5V_BUCK plane", **plane)
     # 5 V to the Pi: along the header to pins 2 and 4, entering between the mounting hole and pin 1
     pcb.zone("+5V", "In2.Cu", [(5.2, 0.6), (12.3, 0.6), (12.3, 3.5), (7.3, 3.5), (7.3, 6.5), (65.5, 6.5),
-                              (65.5, 12.0), (5.2, 12.0)], priority=2, name="+5V plane", connect="tht_thermal")
+                              (65.5, 12.0), (5.2, 12.0)], priority=2, name="+5V plane", **plane)
     # the pins that carry the whole supply current, and the thermal pads of the three power ICs
     pcb.solid_pads("J1")
     pcb.solid_pads("J3", (2, 4))
@@ -396,6 +399,10 @@ def pours(pcb: Pcb):
               and all(math.dist((x, y), c) > r - 1.0 or (abs(x - c[0]) < 0.01 or abs(y - c[1]) < 0.01)
                       for c in ((r, r), (W - r, r), (r, H - r), (W - r, H - r)))]
     pcb.stitch("GND", inside, clearance=0.4)
+    # around the GPIO pins the supply layer carries ground instead of 12 V
+    x0, x1 = header_pin(1)[0] - 1.07, header_pin(39)[0] + 1.97
+    pcb.zone("GND", "In2.Cu", [(12.3, 0.6), (x1, 0.6), (x1, 6.5), (x0, 6.5), (x0, 3.5), (12.3, 3.5)], priority=3,
+             clearance=0.25, connect="tht_thermal", thermal_gap=0.25, thermal_width=0.5, name="GND under the header")
     # no pour between the header pins: their ground pins are on the plane, and slivers there help nobody
     x0, x1 = header_pin(1)[0] - 1.6, header_pin(39)[0] + 1.6
     pcb.keepout(["F.Cu", "B.Cu"], [(x0, 0.7), (x1, 0.7), (x1, 6.3), (x0, 6.3)], name="header, no pour",
