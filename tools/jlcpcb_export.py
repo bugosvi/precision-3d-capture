@@ -450,18 +450,19 @@ def write_parts_kits() -> None:
         encoding="utf-8",
     )
 
-    # Path B: full kit if ordering bare HAT and sourcing all SMD yourself.
+    # Path B / PCB-only: every part (SMD + TH + Nichia), for full hand assembly.
     _write_kit_csv(OUT / "parts-kit-scanner-hat-all.csv", _group_bom_rows(hat_rows))
     _write_kit_csv(OUT / "parts-kit-ring-light-all.csv", _group_bom_rows(ring_rows))
     (OUT / "parts-kit-scanner-hat-all-notes.txt").write_text(
-        "Parts kit (ALL) – scanner-hat – Path B only\n"
-        "===========================================\n\n"
-        "Bare PCB + self-source every part. Includes SMD (TMC2209 QFN) and connectors.\n"
-        "Prefer Path A unless you have hot air / stencil for QFN.\n",
+        "Parts kit (ALL) – scanner-hat – PCB-only / hand assembly\n"
+        "========================================================\n\n"
+        "Order bare PCBs only. Buy every line here, including TMC2209 QFN\n"
+        "(U3/U4, LCSC C2150710). Needs hot air / hot plate + paste (or stencil).\n"
+        "Placement: scanner-hat-cpl-hand.csv (in pcb-only/).\n",
         encoding="utf-8",
     )
 
-    # Human-readable split for Path A.
+    # Human-readable split for Path A (factory SMT) — kept for optional use.
     (OUT / "PATH-A-SPLIT.txt").write_text(
         "מסלול א׳ – מה במפעל ומה בצד\n"
         "===========================\n\n"
@@ -481,6 +482,89 @@ def write_parts_kits() -> None:
     )
 
 
+def write_pcb_only_package() -> None:
+    """Self-contained folder: bare Gerbers + full kits + hand-placement CPLs."""
+    dest = OUT / "pcb-only"
+    dest.mkdir(parents=True, exist_ok=True)
+
+    for name in ("scanner-hat", "ring-light"):
+        src = OUT / f"{name}-gerbers.zip"
+        if src.exists():
+            (dest / f"{name}-gerbers.zip").write_bytes(src.read_bytes())
+
+    # Full shopping lists (canonical copies for this path).
+    for name in (
+        "parts-kit-scanner-hat-all.csv",
+        "parts-kit-ring-light-all.csv",
+        "parts-kit-scanner-hat-all-notes.txt",
+        "parts-kit-ring-light-notes.txt",
+        "scanner-hat-bom-full.csv",
+        "ring-light-bom-full.csv",
+        "ring-light-cpl-all.csv",
+    ):
+        src = OUT / name
+        if src.exists():
+            (dest / name).write_bytes(src.read_bytes())
+
+    # Hand-assembly CPL: every HAT designator from KiCad pos (SMD + TH).
+    hat_pos = {r["Ref"].strip('"'): r for r in read_pos(ROOT / "fab/scanner-hat/scanner-hat-pos.csv")}
+    with (dest / "scanner-hat-cpl-hand.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        w.writeheader()
+        for ref, p in sorted(hat_pos.items()):
+            side = p["Side"].strip('"').lower()
+            w.writerow(
+                {
+                    "Designator": ref,
+                    "Mid X": f"{float(p['PosX']):.4f}mm",
+                    "Mid Y": f"{float(p['PosY']):.4f}mm",
+                    "Layer": "top" if side == "top" else "bottom",
+                    "Rotation": f"{jlc_rotation(float(p['Rot']), side):.3f}",
+                }
+            )
+
+    (dest / "README.md").write_text(
+        "# ייצור בלי הרכבה — הלחמה עצמית מלאה\n"
+        "\n"
+        "זו החבילה להזמנה כש־**אין SMT במפעל**: רק לוחות ריקים, וכל הרכיבים "
+        "(כולל שני ה־TMC2209 ב־QFN) נקנים ומוחמים אצלכם / בעבודה.\n"
+        "\n"
+        "## מה מעלים ל־JLCPCB (PCB only, בלי PCBA)\n"
+        "\n"
+        "| קובץ | לוח | הגדרות מומלצות |\n"
+        "|---|---|---|\n"
+        "| `scanner-hat-gerbers.zip` | HAT | 4 שכבות, 85×56 מ״מ, 1.6 מ״מ, **ENIG**, כמות 5, **בלי הרכבה** |\n"
+        "| `ring-light-gerbers.zip` | טבעת | 2 שכבות, 54×54 מ״מ, 1.6 מ״מ, ENIG או HASL, **בלי SMT** |\n"
+        "\n"
+        "באתר: לא בוחרים Assembly / PCBA.\n"
+        "\n"
+        "## מה קונים בנפרד (קיט מלא)\n"
+        "\n"
+        "| קובץ | תוכן |\n"
+        "|---|---|\n"
+        "| `parts-kit-scanner-hat-all.csv` | **כל** רכיבי ה־HAT: נגדים, קבלים, שבבים, **TMC2209 ×2 (C2150710)**, מחברים |\n"
+        "| `parts-kit-ring-light-all.csv` | 12× Nichia NF2W757G-F1 + 2× PH (C160353) |\n"
+        "\n"
+        "עמודת `Qty (buy suggested)` כוללת עודפים. שורות בלי LCSC (הלדים) — Digi-Key / Mouser.\n"
+        "\n"
+        "## מיקומים להלחמה\n"
+        "\n"
+        "| קובץ | שימוש |\n"
+        "|---|---|\n"
+        "| `scanner-hat-cpl-hand.csv` | מיקום וזווית לכל רכיב על ה־HAT |\n"
+        "| `ring-light-cpl-all.csv` | מיקום לכל לדים ומחברי הטבעת |\n"
+        "| `scanner-hat-bom-full.csv` | BOM מפורט לפי Designator |\n"
+        "\n"
+        "## הערות\n"
+        "\n"
+        "- U3/U4 הם QFN-28: פלטה חמה / אוויר חם + משחת הלחמה (או שבלונה).\n"
+        "- J3 (כותרת 2×20) בצד התחתון של ה־HAT; J1–J10 של הטבעת — J1/J2 בצד אחורי.\n"
+        "- תחליפים: C7=`C134173` (6.3V), L1=`C151872`, J1=`C381116` (פינה 2.0 מ״מ).\n"
+        "- יצירה מחדש מהשורש: `python3 tools/jlcpcb_export.py`\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     write_hat()
@@ -492,7 +576,9 @@ def main() -> None:
         dst = OUT / f"{name}-gerbers.zip"
         if src.exists():
             dst.write_bytes(src.read_bytes())
+    write_pcb_only_package()
     print(f"wrote files in {OUT}")
+    print(f"pcb-only package: {OUT / 'pcb-only'}")
 
 
 if __name__ == "__main__":

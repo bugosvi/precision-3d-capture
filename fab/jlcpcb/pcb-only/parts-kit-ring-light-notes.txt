@@ -1,0 +1,8 @@
+Parts kit (side buy) – ring-light
+=================================
+
+Ring PCBs are ordered bare (no SMT at JLCPCB). Buy:
+  - 12x Nichia NF2W757G-F1 (Digi-Key / Mouser; not in JLCPCB stock)
+  - 2x JST-PH B3B-PH-SM4-TB (LCSC C160353), bottom side
+
+Placement: ring-light-cpl-all.csv

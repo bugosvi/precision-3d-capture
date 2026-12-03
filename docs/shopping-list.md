@@ -12,24 +12,17 @@
 
 מזמינים ב-JLCPCB (או יצרן דומה). שני הלוחות הם פרויקטי KiCad 9 ב-`hardware/`.
 
-**לחבילת ההזמנה:** [`fab/jlcpcb/`](../fab/jlcpcb/README.md) — שני מסלולים.
+**המסלול שנבחר: לוחות ריקים בלי הרכבה.** חבילה מוכנה: [`fab/jlcpcb/pcb-only/`](../fab/jlcpcb/pcb-only/README.md).
 
-| מסלול | מה מעלים ל-JLCPCB | רכיבים |
-|---|---|---|
-| **א׳ — עם הרכבה (מומלץ)** | HAT: Gerber + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` (כולל TMC2209 `C2150710`). טבעת: Gerber בלבד | במפעל: כל ה-SMD. בצד: `parts-kit-scanner-hat.csv` (מחברים) + `parts-kit-ring-light.csv` (Nichia + PH). פיצול: `PATH-A-SPLIT.txt` |
-| **ב׳ — לוח ריק** | רק `*-gerbers.zip`, בלי SMT | קיט מלא: `parts-kit-*-all.csv` |
+| מה | קבצים |
+|---|---|
+| להעלות ל־JLCPCB | `pcb-only/scanner-hat-gerbers.zip`, `pcb-only/ring-light-gerbers.zip` — **בלי PCBA** |
+| לקנות ולהלחים | `pcb-only/parts-kit-scanner-hat-all.csv` (כולל TMC2209 QFN), `pcb-only/parts-kit-ring-light-all.csv` |
+| מיקומים | `pcb-only/scanner-hat-cpl-hand.csv`, `pcb-only/ring-light-cpl-all.csv` |
 
-HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות.
+HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. מינימום לוחות אצל JLCPCB בדרך כלל 5.
 
-יצרנים כאלה מייצרים בדרך כלל חמישה לוחות לפחות, ומרכיבים שניים לפחות. לוח שני הוא גם גיבוי טוב.
-
-**מה עוד לבדוק לפני שמשלמים:**
-
-- בתצוגת המיקומים של JLCPCB: כיווני U3/U4 (TMC2209), U1, L1, C1, D3.
-- תחליפים שמופיעים ב-`fab/jlcpcb/README.md` (C7 6.3V במקום 10V, סליל L1, שקע J1 2.0 מ"מ).
-- הלדים (Nichia NF2W757G-F1) קונים אצל מפיץ ומלחימים על פלטה חמה, או שולחים ל-JLCPCB כ-customer supplied.
-- רוב קווי האותות ב-HAT נותבו אוטומטית, ואף אדם לא עבר עליהם.
-- לעבור על [לפני שמזמינים](design-notes.md#לפני-שמזמינים) ב-design-notes.
+**לפני שמשלמים:** תחליפים ב־`fab/jlcpcb/README.md` (C7, L1, J1); Nichia מ־Digi-Key/Mouser; מעבר על [לפני שמזמינים](design-notes.md#לפני-שמזמינים).
 
 ### רכיבים שמלחימים ביד
 

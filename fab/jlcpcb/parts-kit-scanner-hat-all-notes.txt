@@ -1,5 +1,6 @@
-Parts kit (ALL) – scanner-hat – Path B only
-===========================================
+Parts kit (ALL) – scanner-hat – PCB-only / hand assembly
+========================================================
 
-Bare PCB + self-source every part. Includes SMD (TMC2209 QFN) and connectors.
-Prefer Path A unless you have hot air / stencil for QFN.
+Order bare PCBs only. Buy every line here, including TMC2209 QFN
+(U3/U4, LCSC C2150710). Needs hot air / hot plate + paste (or stencil).
+Placement: scanner-hat-cpl-hand.csv (in pcb-only/).
