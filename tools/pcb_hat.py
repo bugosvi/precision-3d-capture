@@ -392,6 +392,16 @@ def pours(pcb: Pcb):
         x, y = pcb.pad(q, 4)
         pcb.zone(pcb.pad_net(q, 4), "F.Cu", [(x - 3.4, y - 1.4), (x + 3.4, y - 1.4), (x + 3.4, y + 2.0), (x - 3.4, y + 2.0)],
                  priority=1, clearance=0.3, name=f"{q} heat spreader")
+    # the ground side of the big capacitors and diodes joins the pour without thermal relief, and the
+    # output capacitors of the buck converter get vias to the ground plane right beside their pads
+    for ref in ("C1", "C3", "C4", "C5", "C7", "C8", "C9", "C14", "C22", "D2", "D3"):
+        assert pcb.pad_net(ref, 2) == "GND", ref
+        pcb.solid_pads(ref, (2,))
+    (x7, y7), (x8, y8), (x9, y9) = pcb.pad("C7", 2), pcb.pad("C8", 2), pcb.pad("C9", 2)
+    near = [(x7 - 0.9, y7 - 2.1), (x7 + 0.9, y7 - 2.1), (x7 - 0.9, y7 + 2.1), (x7 + 0.9, y7 + 2.1), (x7 + 2.4, y7),
+            ((x8 + x9) / 2, y8 - 1.7), ((x8 + x9) / 2, y8 + 1.7)]
+    added = pcb.stitch("GND", near, *POWER_VIA, clearance=0.25)
+    assert added >= 5, f"only {added} ground vias fit at the buck output capacitors"
     grid = [(2.0 + 3.0 * i, 2.0 + 3.0 * j) for j in range(18) for i in range(28)]
     r = CORNER
     inside = [(x, y) for x, y in grid
