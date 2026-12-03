@@ -352,105 +352,133 @@ def _spare_qty(per_board: int, assemble: bool, lcsc: str) -> int:
     return per_board + max(5, per_board // 5)
 
 
-def write_parts_kits() -> None:
-    """Aggregated LCSC shopping lists for bare-PCB + self-source parts."""
-    for board, bom_name, out_name, extra_note in (
-        (
-            "scanner-hat",
-            "scanner-hat-bom-full.csv",
-            "parts-kit-scanner-hat.csv",
-            "TMC2209 (U3/U4) is QFN-28: needs hot air or a stencil + paste. "
-            "Through-hole connectors are in this list; solder them by hand.",
-        ),
-        (
-            "ring-light",
-            "ring-light-bom-full.csv",
-            "parts-kit-ring-light.csv",
-            "Nichia LEDs have no LCSC number — buy from Digi-Key/Mouser. "
-            "J1/J2 are bottom-side PH connectors.",
-        ),
-    ):
-        bom_path = OUT / bom_name
-        rows = read_bom(bom_path)
-        groups: dict[str, dict] = {}
-        for row in rows:
-            lcsc = (row.get("LCSC Part #") or "").strip()
-            key = lcsc if lcsc else f"NO-LCSC:{row['Comment']}:{row['Footprint']}"
-            g = groups.setdefault(
-                key,
-                {
-                    "Comment": row["Comment"],
-                    "Footprint": row["Footprint"],
-                    "LCSC Part #": lcsc,
-                    "Assemble": row.get("Assemble", ""),
-                    "Note": row.get("Note", ""),
-                    "refs": [],
-                },
-            )
-            g["refs"].append(row["Designator"])
-            if row.get("Note") and not g["Note"]:
-                g["Note"] = row["Note"]
-
-        kit_path = OUT / out_name
-        with kit_path.open("w", newline="", encoding="utf-8") as f:
-            fields = [
-                "Comment",
-                "Designators",
-                "Footprint",
-                "LCSC Part #",
-                "Qty (1 board)",
-                "Qty (buy suggested)",
-                "Where",
-                "Note",
-            ]
-            w = csv.DictWriter(f, fieldnames=fields)
-            w.writeheader()
-            for g in sorted(
-                groups.values(),
-                key=lambda x: (0 if x["LCSC Part #"] else 1, x["Comment"], x["LCSC Part #"]),
-            ):
-                n = len(g["refs"])
-                lcsc = g["LCSC Part #"]
-                assemble = g["Assemble"] == "yes"
-                if lcsc:
-                    where = "LCSC / JLCPCB parts cart"
-                elif "Nichia" in g["Note"] or "NF2W757" in g["Comment"]:
-                    where = "Digi-Key / Mouser (not at JLCPCB)"
-                else:
-                    where = "buy elsewhere"
-                note = g["Note"]
-                if not note and extra_note and any(
-                    r.startswith("U3") or r.startswith("U4") for r in g["refs"]
-                ):
-                    note = "QFN — hard to hand-solder"
-                w.writerow(
-                    {
-                        "Comment": g["Comment"],
-                        "Designators": " ".join(g["refs"]),
-                        "Footprint": g["Footprint"],
-                        "LCSC Part #": lcsc,
-                        "Qty (1 board)": n,
-                        "Qty (buy suggested)": _spare_qty(n, assemble or bool(lcsc), lcsc),
-                        "Where": where,
-                        "Note": note,
-                    }
-                )
-
-        (OUT / out_name.replace(".csv", "-notes.txt")).write_text(
-            f"Parts kit – {board}\n"
-            f"{'=' * (12 + len(board))}\n\n"
-            "Order bare PCBs only at JLCPCB (no SMT). Buy the parts below separately,\n"
-            "then assemble yourself (hot plate / hot air / stencil) or send parts to an assembler.\n\n"
-            f"{extra_note}\n\n"
-            f"File: {out_name}\n"
-            "Placement for hand assembly: "
-            + (
-                "scanner-hat-cpl.csv (SMD) + hand-solder J1–J10 from the kit.\n"
-                if board == "scanner-hat"
-                else "ring-light-cpl-all.csv\n"
-            ),
-            encoding="utf-8",
+def _group_bom_rows(rows: list[dict]) -> list[dict]:
+    groups: dict[str, dict] = {}
+    for row in rows:
+        lcsc = (row.get("LCSC Part #") or "").strip()
+        key = lcsc if lcsc else f"NO-LCSC:{row['Comment']}:{row['Footprint']}"
+        g = groups.setdefault(
+            key,
+            {
+                "Comment": row["Comment"],
+                "Footprint": row["Footprint"],
+                "LCSC Part #": lcsc,
+                "Assemble": row.get("Assemble", ""),
+                "Note": row.get("Note", ""),
+                "refs": [],
+            },
         )
+        g["refs"].append(row["Designator"])
+        if row.get("Note") and not g["Note"]:
+            g["Note"] = row["Note"]
+    return sorted(
+        groups.values(),
+        key=lambda x: (0 if x["LCSC Part #"] else 1, x["Comment"], x["LCSC Part #"]),
+    )
+
+
+def _where_for(g: dict) -> str:
+    lcsc = g["LCSC Part #"]
+    if lcsc:
+        return "LCSC / JLCPCB parts cart"
+    if "Nichia" in g["Note"] or "NF2W757" in g["Comment"]:
+        return "Digi-Key / Mouser (not at JLCPCB)"
+    return "buy elsewhere"
+
+
+KIT_FIELDS = [
+    "Comment",
+    "Designators",
+    "Footprint",
+    "LCSC Part #",
+    "Qty (1 board)",
+    "Qty (buy suggested)",
+    "Where",
+    "Note",
+]
+
+
+def _write_kit_csv(path: Path, groups: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=KIT_FIELDS)
+        w.writeheader()
+        for g in groups:
+            n = len(g["refs"])
+            lcsc = g["LCSC Part #"]
+            w.writerow(
+                {
+                    "Comment": g["Comment"],
+                    "Designators": " ".join(g["refs"]),
+                    "Footprint": g["Footprint"],
+                    "LCSC Part #": lcsc,
+                    "Qty (1 board)": n,
+                    "Qty (buy suggested)": _spare_qty(n, True, lcsc),
+                    "Where": _where_for(g),
+                    "Note": g["Note"],
+                }
+            )
+
+
+def write_parts_kits() -> None:
+    """Side-buy lists (Path A companion) + full kits (Path B bare PCB)."""
+    # Path A companion: only parts NOT in JLCPCB SMT (Assemble=no).
+    hat_rows = read_bom(OUT / "scanner-hat-bom-full.csv")
+    ring_rows = read_bom(OUT / "ring-light-bom-full.csv")
+
+    hat_side = _group_bom_rows([r for r in hat_rows if r.get("Assemble") == "no"])
+    ring_side = _group_bom_rows([r for r in ring_rows if r.get("Assemble") == "no"])
+    _write_kit_csv(OUT / "parts-kit-scanner-hat.csv", hat_side)
+    _write_kit_csv(OUT / "parts-kit-ring-light.csv", ring_side)
+
+    (OUT / "parts-kit-scanner-hat-notes.txt").write_text(
+        "Parts kit (side buy) – scanner-hat\n"
+        "==================================\n\n"
+        "For Path A (JLCPCB SMT): buy ONLY these parts. Everything else is in\n"
+        "scanner-hat-bom.csv and is assembled at the factory, including TMC2209\n"
+        "U3/U4 (LCSC C2150710, QFN-28).\n\n"
+        "This list is the through-hole connectors J1–J10. Hand-solder after SMT.\n"
+        "J6 (camera trigger) is optional and may be left empty.\n",
+        encoding="utf-8",
+    )
+    (OUT / "parts-kit-ring-light-notes.txt").write_text(
+        "Parts kit (side buy) – ring-light\n"
+        "=================================\n\n"
+        "Ring PCBs are ordered bare (no SMT at JLCPCB). Buy:\n"
+        "  - 12x Nichia NF2W757G-F1 (Digi-Key / Mouser; not in JLCPCB stock)\n"
+        "  - 2x JST-PH B3B-PH-SM4-TB (LCSC C160353), bottom side\n\n"
+        "Placement: ring-light-cpl-all.csv\n",
+        encoding="utf-8",
+    )
+
+    # Path B: full kit if ordering bare HAT and sourcing all SMD yourself.
+    _write_kit_csv(OUT / "parts-kit-scanner-hat-all.csv", _group_bom_rows(hat_rows))
+    _write_kit_csv(OUT / "parts-kit-ring-light-all.csv", _group_bom_rows(ring_rows))
+    (OUT / "parts-kit-scanner-hat-all-notes.txt").write_text(
+        "Parts kit (ALL) – scanner-hat – Path B only\n"
+        "===========================================\n\n"
+        "Bare PCB + self-source every part. Includes SMD (TMC2209 QFN) and connectors.\n"
+        "Prefer Path A unless you have hot air / stencil for QFN.\n",
+        encoding="utf-8",
+    )
+
+    # Human-readable split for Path A.
+    (OUT / "PATH-A-SPLIT.txt").write_text(
+        "מסלול א׳ – מה במפעל ומה בצד\n"
+        "===========================\n\n"
+        "במפעל (JLCPCB Economic SMT, צד עליון):\n"
+        "  - כל רכיבי ה-SMD של ה-HAT, כולל שני TMC2209-LA-T (U3/U4, LCSC C2150710, QFN)\n"
+        "  - קבצים: scanner-hat-gerbers.zip + scanner-hat-bom.csv + scanner-hat-cpl.csv\n"
+        "  - פירוט שורות: scanner-hat-bom.csv (106 רכיבים)\n\n"
+        "לקנייה בצד + הלחמה ידנית (HAT):\n"
+        "  - J1 שקע DC, J2 מאוורר, J3 כותרת 2x20 ל-Pi\n"
+        "  - J4/J5 endstop, J6 טריגר מצלמה (אופציונלי)\n"
+        "  - J7/J8 מנועים, J9/J10 טבעת\n"
+        "  - קובץ: parts-kit-scanner-hat.csv\n\n"
+        "טבעת התאורה (תמיד לוח ריק במסלול א׳):\n"
+        "  - במפעל: רק ייצור PCB — ring-light-gerbers.zip\n"
+        "  - בצד: 12 לדים Nichia + 2 מחברי PH — parts-kit-ring-light.csv\n",
+        encoding="utf-8",
+    )
 
 
 def main() -> None:

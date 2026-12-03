@@ -1,0 +1,17 @@
+מסלול א׳ – מה במפעל ומה בצד
+===========================
+
+במפעל (JLCPCB Economic SMT, צד עליון):
+  - כל רכיבי ה-SMD של ה-HAT, כולל שני TMC2209-LA-T (U3/U4, LCSC C2150710, QFN)
+  - קבצים: scanner-hat-gerbers.zip + scanner-hat-bom.csv + scanner-hat-cpl.csv
+  - פירוט שורות: scanner-hat-bom.csv (106 רכיבים)
+
+לקנייה בצד + הלחמה ידנית (HAT):
+  - J1 שקע DC, J2 מאוורר, J3 כותרת 2x20 ל-Pi
+  - J4/J5 endstop, J6 טריגר מצלמה (אופציונלי)
+  - J7/J8 מנועים, J9/J10 טבעת
+  - קובץ: parts-kit-scanner-hat.csv
+
+טבעת התאורה (תמיד לוח ריק במסלול א׳):
+  - במפעל: רק ייצור PCB — ring-light-gerbers.zip
+  - בצד: 12 לדים Nichia + 2 מחברי PH — parts-kit-ring-light.csv

@@ -16,10 +16,10 @@
 
 | מסלול | מה מעלים ל-JLCPCB | רכיבים |
 |---|---|---|
-| **א׳ — עם הרכבה** | HAT: Gerber + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv`. טבעת: Gerber בלבד | JLCPCB מרכיבים SMD על ה-HAT. מחברים ביד. לדים בנפרד |
-| **ב׳ — לוח ריק** | רק `*-gerbers.zip` לשני הלוחות, בלי SMT | קונים לפי `parts-kit-scanner-hat.csv` ו-`parts-kit-ring-light.csv` (LCSC + Nichia), ומלחימים בעצמך |
+| **א׳ — עם הרכבה (מומלץ)** | HAT: Gerber + `scanner-hat-bom.csv` + `scanner-hat-cpl.csv` (כולל TMC2209 `C2150710`). טבעת: Gerber בלבד | במפעל: כל ה-SMD. בצד: `parts-kit-scanner-hat.csv` (מחברים) + `parts-kit-ring-light.csv` (Nichia + PH). פיצול: `PATH-A-SPLIT.txt` |
+| **ב׳ — לוח ריק** | רק `*-gerbers.zip`, בלי SMT | קיט מלא: `parts-kit-*-all.csv` |
 
-HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות. שני ה-TMC2209 הם QFN — בלי אוויר חם/פלטה מסלול ב׳ על ה-HAT קשה.
+HAT: 85×56, 4 שכבות, ENIG. טבעת: 54×54, 2 שכבות.
 
 יצרנים כאלה מייצרים בדרך כלל חמישה לוחות לפחות, ומרכיבים שניים לפחות. לוח שני הוא גם גיבוי טוב.
 

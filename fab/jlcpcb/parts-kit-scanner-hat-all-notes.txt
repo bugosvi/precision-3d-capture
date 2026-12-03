@@ -1,0 +1,5 @@
+Parts kit (ALL) – scanner-hat – Path B only
+===========================================
+
+Bare PCB + self-source every part. Includes SMD (TMC2209 QFN) and connectors.
+Prefer Path A unless you have hot air / stencil for QFN.

@@ -1,10 +1,9 @@
-Parts kit – scanner-hat
-=======================
+Parts kit (side buy) – scanner-hat
+==================================
 
-Order bare PCBs only at JLCPCB (no SMT). Buy the parts below separately,
-then assemble yourself (hot plate / hot air / stencil) or send parts to an assembler.
+For Path A (JLCPCB SMT): buy ONLY these parts. Everything else is in
+scanner-hat-bom.csv and is assembled at the factory, including TMC2209
+U3/U4 (LCSC C2150710, QFN-28).
 
-TMC2209 (U3/U4) is QFN-28: needs hot air or a stencil + paste. Through-hole connectors are in this list; solder them by hand.
-
-File: parts-kit-scanner-hat.csv
-Placement for hand assembly: scanner-hat-cpl.csv (SMD) + hand-solder J1–J10 from the kit.
+This list is the through-hole connectors J1–J10. Hand-solder after SMT.
+J6 (camera trigger) is optional and may be left empty.
