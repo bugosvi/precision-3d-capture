@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pcbnew
@@ -13,15 +16,35 @@ def run(*cmd) -> subprocess.CompletedProcess:
     return subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
 
 
-def reload_and_fill(path: Path, pro_text: str) -> pcbnew.BOARD:
-    """Zones can only be filled on a board that belongs to a project, so reload it from disk first."""
-    pro = path.with_suffix(".kicad_pro")
-    pro.write_text(pro_text)
+_stage = 0
+
+
+def load_fresh(pcb, path: Path, pro_text: str) -> pcbnew.BOARD:
+    """Write an in-memory board to `path` and load it again together with its project file.
+
+    A board built with the API has no project, and without one neither zone filling nor net classes work.
+    pcbnew also remembers a project by file name once it has touched it, so the board is first saved under
+    a scratch name: saving straight to `path` would make the later load use default project settings."""
+    global _stage
+    _stage += 1
+    scratch = Path(tempfile.gettempdir()) / f"pcbgen-{os.getpid()}-{_stage}.kicad_pcb"
+    pcbnew.SaveBoard(str(scratch), pcb.b)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(scratch, path)
+    for leftover in scratch.parent.glob(scratch.stem + ".*"):
+        leftover.unlink()
+    path.with_suffix(".kicad_pro").write_text(pro_text)
     pcbnew.KIID.SeedGenerator(2)
     board = pcbnew.LoadBoard(str(path))
+    board.SynchronizeNetsAndNetClasses(True)
+    return board
+
+
+def fill_and_save(pcb, path: Path, pro_text: str) -> pcbnew.BOARD:
+    board = load_fresh(pcb, path, pro_text)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(path), board)
-    pro.write_text(pro_text)  # SaveBoard rewrites the project file with every default spelled out
+    path.with_suffix(".kicad_pro").write_text(pro_text)  # SaveBoard rewrites it with every default spelled out
     return board
 
 

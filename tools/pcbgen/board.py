@@ -6,6 +6,8 @@ All coordinates are millimetres in a board-local frame (x to the right, y down, 
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -350,6 +352,76 @@ class Pcb:
         z.SetBorderDisplayStyle(pcbnew.ZONE_BORDER_DISPLAY_STYLE_DIAGONAL_EDGE, MM(0.5), True)
         self.b.Add(z)
         return z
+
+    def solid_pads(self, ref, numbers=None):
+        """Connect pads to their zones without thermal relief (high-current pins)."""
+        for pad in self.fp[ref].Pads():
+            if numbers is None or pad.GetNumber() in {str(n) for n in numbers}:
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+
+    def stitch(self, net, points, size=0.6, drill=0.3, clearance=0.3):
+        """Add a via at every point that keeps `clearance` to all pads, tracks, vias and keep-out areas.
+
+        Pads and keep-outs are taken as their bounding boxes, which errs on the safe side."""
+        reach = size / 2 + clearance
+        boxes, segments, circles = [], [], []
+
+        def box(bb):
+            (x0, y0), (x1, y1) = self.local(bb.GetOrigin()), self.local(bb.GetEnd())
+            boxes.append((x0 - reach, y0 - reach, x1 + reach, y1 + reach))
+
+        for fp in self.b.GetFootprints():
+            for pad in fp.Pads():
+                box(pad.GetBoundingBox())
+        for z in self.b.Zones():
+            if z.GetIsRuleArea() and z.GetDoNotAllowVias():
+                box(z.GetBoundingBox())
+        for t in self.b.GetTracks():
+            if isinstance(t, pcbnew.PCB_VIA):
+                circles.append((*self.local(t.GetPosition()), pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) / 2 + reach))
+            else:
+                segments.append((*self.local(t.GetStart()), *self.local(t.GetEnd()),
+                                 pcbnew.ToMM(t.GetWidth()) / 2 + reach))
+
+        def free(x, y):
+            if any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in boxes):
+                return False
+            if any(math.hypot(x - cx, y - cy) < r for cx, cy, r in circles):
+                return False
+            for ax, ay, bx, by, r in segments:
+                dx, dy = bx - ax, by - ay
+                n = dx * dx + dy * dy
+                k = 0.0 if n == 0 else max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / n))
+                if math.hypot(x - ax - k * dx, y - ay - k * dy) < r:
+                    return False
+            return True
+
+        added = 0
+        for x, y in points:
+            if free(x, y):
+                self.via(net, (x, y), size, drill)
+                circles.append((x, y, size / 2 + reach))
+                added += 1
+        return added
+
+    def signature(self) -> str:
+        """Hash of everything an autorouter sees: outline, parts with their nets, tracks, vias and zones."""
+        def xy(v):
+            return [round(c, 4) for c in self.local(v)]
+
+        parts = sorted([fp.GetReference(), str(fp.GetFPID().GetUniStringLibId()), *xy(fp.GetPosition()),
+                        round(fp.GetOrientationDegrees(), 3), fp.GetLayer(),
+                        sorted([p.GetNumber(), p.GetNetname()] for p in fp.Pads())] for fp in self.b.GetFootprints())
+        copper = sorted([t.GetClass(), t.GetNetname(), t.GetLayer(), *xy(t.GetStart()), *xy(t.GetEnd()),
+                         t.GetWidth(pcbnew.F_Cu) if isinstance(t, pcbnew.PCB_VIA) else t.GetWidth()]
+                        for t in self.b.GetTracks())
+        zones = sorted([z.GetNetname(), z.GetIsRuleArea(), sorted(z.GetLayerSet().Seq()),
+                        [xy(z.Outline().CVertex(i)) for i in range(z.Outline().TotalVertices())]]
+                       for z in self.b.Zones())
+        edges = sorted([d.GetShape(), *xy(d.GetStart()), *xy(d.GetEnd())] for d in self.b.GetDrawings()
+                       if isinstance(d, pcbnew.PCB_SHAPE) and d.GetLayer() == pcbnew.Edge_Cuts)
+        blob = json.dumps([parts, copper, zones, edges], sort_keys=True)
+        return hashlib.sha1(blob.encode()).hexdigest()
 
     def fill(self):
         pcbnew.ZONE_FILLER(self.b).Fill(self.b.Zones())
