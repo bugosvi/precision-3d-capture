@@ -410,15 +410,12 @@ def motors_sheet(proj, sid):
         d.wire(tmc.p(5), (x + 7, y - 2), (x + 7, y - 1), cc.p(2))
 
         # motor connector
-        j = d.part("Connector_Generic:Conn_01x04", jref, f"MOTOR {title.split()[0]}", x + 20, y + 2,
+        j = d.part("Connector_Generic:Conn_01x04", jref, f"MOTOR {title.split()[0]}", x + 26, y + 2,
                    footprint=XH4, ref_at=(-0.5, -2.6), val_at=(-0.5, 3.6))
-        d.wire(tmc.p(24), (x + 14, y), (x + 14, y + 1), j.p(1))
-        d.wire(tmc.p(21), (x + 13, y + 1), (x + 13, y + 2), j.p(2))
-        d.wire(tmc.p(26), j.p(3))
-        d.wire(tmc.p(1), j.p(4))
-        for name, pin in (("A1", 24), ("A2", 21), ("B1", 26), ("B2", 1)):
-            p = tmc.p(pin)
-            d.label(f"{tag}_{name}", (p[0] + 1, p[1]))
+        # connector order follows the pin order of the driver package, so the four tracks do not cross
+        for n, (name, pin) in enumerate((("A2", 21), ("A1", 24), ("B1", 26), ("B2", 1))):
+            d.lab(f"{tag}_{name}", tmc, pin, 3)
+            d.lab(f"{tag}_{name}", j, n + 1, 3)
 
         # sense resistors
         d.wire(tmc.p(23), (x + 13, y + 6))
